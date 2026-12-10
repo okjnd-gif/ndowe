@@ -1,0 +1,9 @@
+{
+  "name": "jundan-arya-pratama-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfolio website for Jundan Arya Pratama",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8"
+  }
+}
