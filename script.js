@@ -1,33 +1,5 @@
 // Portfolio interface interactions and application state.
 
-// Loading screen di dalam MacBook lalu memudar setelah halaman siap.
-(function initMacBookLoadingScreen() {
-    const loadingScreen = document.getElementById('macbook-loading-screen');
-    if (!loadingScreen) return;
-
-    const startedAt = performance.now();
-    let hasFinished = false;
-
-    const finishLoading = () => {
-        if (hasFinished) return;
-        hasFinished = true;
-
-        const remainingTime = Math.max(0, 1700 - (performance.now() - startedAt));
-        setTimeout(() => {
-            loadingScreen.classList.add('is-hidden');
-            setTimeout(() => loadingScreen.remove(), 900);
-        }, remainingTime);
-    };
-
-    if (document.readyState === 'complete') {
-        finishLoading();
-    } else {
-        window.addEventListener('load', finishLoading, { once: true });
-    }
-
-    setTimeout(finishLoading, 4500);
-})();
-
 // 1. Inisialisasi Ikon Lucide, Jam Langsung macOS & Animasi Teks Home
 if (window.lucide) {
     lucide.createIcons();
@@ -429,7 +401,7 @@ function setDisplayMode(mode) {
     const barText = document.getElementById('macos-bar-mode-text');
     const barIcon = document.getElementById('macos-bar-mode-icon');
     if (barText) {
-        barText.textContent = isFullscreen ? 'Tampilan MacBook' : 'Layar Penuh';
+        barText.textContent = isFullscreen ? (window.matchMedia('(max-width: 640px)').matches ? 'Layar iPhone' : 'Tampilan MacBook') : 'Layar Penuh';
     }
     if (barIcon) {
         barIcon.setAttribute('data-lucide', isFullscreen ? 'minimize-2' : 'maximize-2');
@@ -564,22 +536,36 @@ function stepTab(step) {
     // 3. Dukungan Touch Swipe (Layar Sentuh / Mobile)
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchStartTarget = null;
+    let trackingTouch = false;
 
     viewport.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-        }
+        trackingTouch = e.touches.length === 1;
+        if (!trackingTouch) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartTarget = e.target instanceof Element ? e.target : null;
     }, { passive: true });
 
     viewport.addEventListener('touchend', (e) => {
-        if (e.changedTouches.length !== 1 || isTabTransitioning) return;
+        if (!trackingTouch || e.changedTouches.length !== 1 || isTabTransitioning) return;
+        trackingTouch = false;
+        const target = touchStartTarget;
+        touchStartTarget = null;
+        if (target && target.closest('button, a, input, textarea, select, label, [role="tab"], #project-modal')) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
+        const modal = document.getElementById('project-modal');
+        if (modal && !modal.classList.contains('hidden')) return;
 
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
             stepTab(dx < 0 ? 1 : -1);
         }
+    }, { passive: true });
+
+    viewport.addEventListener('touchcancel', () => {
+        trackingTouch = false;
+        touchStartTarget = null;
     }, { passive: true });
 
     // 4. Dukungan Panah Keyboard Kiri / Kanan (Ctrl/Alt atau langsung jika tidak sedang mengetik)
@@ -894,3 +880,131 @@ if (contactForm) {
     contactForm.addEventListener('submit', handleContactSubmit);
 }
 
+
+// iPhone-style edge panels: notification/time from top-left, connectivity from top-right.
+(function initMobileEdgePanels() {
+        if (!window.matchMedia('(max-width: 640px)').matches) return;
+const viewport = document.getElementById('macbook-viewport');
+    if (!viewport) return;
+    const panel = document.createElement('section');
+    panel.className = 'ios-control-panel';
+    panel.setAttribute('aria-label', 'Panel cepat');
+    panel.innerHTML = '<div class="ios-panel-handle"></div><button type="button" data-panel-close style="position:absolute;right:18px;top:16px;color:white;background:transparent;border:0;font-size:22px" aria-label="Tutup panel">×</button><div data-panel-content></div>';
+    viewport.appendChild(panel);
+
+    const renderPanel = (kind) => {
+        const content = panel.querySelector('[data-panel-content]');
+        const now = new Date();
+        const day = new Intl.DateTimeFormat('id-ID', { weekday:'long', day:'numeric', month:'long' }).format(now);
+        if (kind === 'time') {
+            panel.classList.remove('is-connectivity');
+            panel.classList.add('is-time');
+            content.innerHTML = `<div class="ios-lock-date">${day}</div><div class="ios-lock-time">${now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</div><div class="ios-lock-notice">Tidak ada notifikasi baru</div><div class="ios-lock-shortcuts"><span>◉</span><span>▣</span></div><div class="ios-home-indicator"></div>`;
+        } else {
+            panel.classList.remove('is-time');
+            panel.classList.add('is-connectivity');
+            content.innerHTML = `<div class="ios-control-status"><span>▮ US Cellular · Wi-Fi</span><span>◉ 99% ▰</span></div><div class="ios-control-grid"><div class="ios-control-cluster"><button class="ios-control-tile is-on" data-toggle aria-pressed="true"><b>✈</b><small>Airplane</small></button><button class="ios-control-tile is-on" data-toggle aria-pressed="true"><b>◉</b><small>Wi-Fi</small></button><button class="ios-control-tile is-on" data-toggle aria-pressed="true"><b>◔</b><small>Data</small></button><button class="ios-control-tile" data-toggle aria-pressed="false"><b>ᛒ</b><small>Bluetooth</small></button></div><div class="ios-control-tile ios-media-tile"><b>◉</b><strong>Not Playing</strong><div>◀　▶　▶</div></div><button class="ios-control-tile ios-round" data-toggle aria-pressed="false">▣</button><button class="ios-control-tile ios-round" data-toggle aria-pressed="false">♬</button><div class="ios-control-slider"><span>☼</span></div><div class="ios-control-slider"><span>◖))</span></div></div><div class="ios-battery-card">Battery <strong>99%</strong><div><i></i></div></div>`;
+        }
+        panel.classList.add('is-open');
+    };
+
+    let startX = 0, startY = 0, tracking = false;
+    viewport.addEventListener('touchstart', (event) => {
+        if (event.touches.length !== 1) return;
+        startX = event.touches[0].clientX - viewport.getBoundingClientRect().left;
+        startY = event.touches[0].clientY;
+        tracking = startY - viewport.getBoundingClientRect().top < 90;
+    }, { passive:true });
+    viewport.addEventListener('touchend', (event) => {
+        if (!tracking || event.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = event.changedTouches[0].clientX - viewport.getBoundingClientRect().left - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (dy < 48 || Math.abs(dx) > Math.abs(dy)) return;
+        const modal = document.getElementById('project-modal');
+        if (modal && !modal.classList.contains('hidden')) return;
+        const midpoint = viewport.getBoundingClientRect().width / 2;
+        renderPanel(startX < midpoint ? 'time' : 'connectivity');
+    }, { passive:true });
+    panel.addEventListener('click', (event) => {
+        if (event.target.closest('[data-panel-close]')) panel.classList.remove('is-open');
+        const toggle = event.target.closest('[data-toggle]');
+        if (toggle) toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
+    });
+    panel.addEventListener('touchstart', (event) => { if (event.touches.length === 1) startY = event.touches[0].clientY; }, { passive:true });
+    panel.addEventListener('touchend', (event) => {
+        if (event.changedTouches.length === 1 && startY - event.changedTouches[0].clientY > 55) panel.classList.remove('is-open');
+    }, { passive:true });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') panel.classList.remove('is-open'); });
+})();
+// Mobile lock-screen intro: swipe up (or activate the button) to enter the portfolio.
+(function initPhoneLockScreen() {
+    if (!window.matchMedia('(max-width: 640px)').matches) return;
+    const viewport = document.getElementById('macbook-viewport');
+    if (!viewport) return;
+    const phoneNav = viewport.querySelector(":scope > header nav");
+    if (phoneNav) {
+        phoneNav.classList.add("phone-bottom-nav");
+        viewport.appendChild(phoneNav);
+    }
+    const deviceIsland = viewport.parentElement?.querySelector('.macbook-notch');
+    if (deviceIsland) deviceIsland.insertAdjacentHTML('afterbegin', '<span class="island-live-icon">&#9835;</span><span class="island-live-arrow">&#8617;</span><span class="island-live-count">91 M</span>');
+    const lock = document.createElement('section');
+    lock.className = 'phone-lock-screen';
+    lock.setAttribute('aria-label', 'Layar kunci');
+    lock.innerHTML = '<div class="phone-lock-status"><span>● ● ●</span><span>Wi-Fi　▰</span></div><div class="phone-lock-island"><i></i></div><div class="phone-lock-mark">▣</div><div class="phone-lock-date"></div><div class="phone-lock-time"></div><div class="phone-lock-bottom"><span class="phone-lock-shortcut" aria-hidden="true">▮</span><span class="phone-lock-shortcut" aria-hidden="true">◉</span></div><div class="phone-lock-hint">Geser ke atas untuk membuka</div><div class="phone-lock-home-indicator"></div>';
+    viewport.appendChild(lock);
+
+    const dateEl = lock.querySelector('.phone-lock-date');
+    const timeEl = lock.querySelector('.phone-lock-time');
+    const updateClock = () => {
+        const now = new Date();
+        dateEl.textContent = new Intl.DateTimeFormat('id-ID', { weekday:'short', day:'numeric', month:'short' }).format(now);
+        timeEl.textContent = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+    };
+    updateClock();
+    const clockTimer = setInterval(updateClock, 15000);
+
+    const playUnlockChime = () => {
+        try {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            const audio = new AudioContextClass();
+            const now = audio.currentTime;
+            [659.25, 880, 1174.66].forEach((frequency, index) => {
+                const oscillator = audio.createOscillator();
+                const gain = audio.createGain();
+                oscillator.type = 'sine';
+                oscillator.frequency.value = frequency;
+                gain.gain.setValueAtTime(0.0001, now + index * 0.075);
+                gain.gain.exponentialRampToValueAtTime(0.075, now + index * 0.075 + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.075 + 0.22);
+                oscillator.connect(gain);
+                gain.connect(audio.destination);
+                oscillator.start(now + index * 0.075);
+                oscillator.stop(now + index * 0.075 + 0.24);
+            });
+            setTimeout(() => audio.close(), 700);
+        } catch (_) {
+            // Audio is optional; unlocking the site must still work when sound is unavailable.
+        }
+    };
+
+    let unlocked = false;
+    const unlock = () => {
+        if (unlocked) return;
+        unlocked = true;
+        clearInterval(clockTimer);
+        playUnlockChime();
+        lock.classList.add('is-unlocking');
+        viewport.classList.add('phone-is-unlocked');
+        setTimeout(() => lock.remove(), 650);
+    };
+    let startY = 0;
+    lock.addEventListener('touchstart', event => {
+        if (event.touches.length === 1) startY = event.touches[0].clientY;
+    }, { passive:true });
+    lock.addEventListener('touchend', event => {
+        if (event.changedTouches.length === 1 && startY - event.changedTouches[0].clientY > 55) unlock();
+    }, { passive:true });
+})();
