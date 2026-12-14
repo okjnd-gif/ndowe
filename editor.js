@@ -7,14 +7,14 @@
     const IDB_STORE = 'media';
 
     const DEFAULT_PORTFOLIO_STATE = {
-        headerBrandName: 'Jundan Arya Pratama',
+        headerBrandName: 'Jundan Arya P',
         home: {
-            eyebrowName: 'JUNDAN ARYA PRATAMA',
+            eyebrowName: 'JUNDAN ARYA P',
             eyebrowRole: 'CREATIVE WEB ENGINEER',
             titlePrefix: 'I design motion-first',
             titleHighlight: 'interfaces that feel alive.',
             descPrefix: 'Saya',
-            descName: 'Jundan Arya Pratama',
+            descName: 'Jundan Arya P',
             descMid: ', kreator yang memadukan',
             phrases: [
                 'editing video yang bercerita',
@@ -38,7 +38,7 @@
             title: 'Profil Kreator',
             location: 'Jakarta & Bandung, Indonesia',
             profileImage: 'asset/about/profile.JPG',
-            name: 'Jundan Arya Pratama, S.Ds.',
+            name: 'Jundan Arya P',
             role: 'Senior Graphic Designer & Video Editor',
             availability: 'Available for Freelance & Studio',
             infoRows: [
@@ -48,7 +48,7 @@
             ],
             ctaLabel: 'Hubungi Saya',
             cvLabel: 'CV',
-            cvToastMessage: 'CV & Portofolio PDF Jundan Arya Pratama sedang diunduh...',
+            cvToastMessage: 'CV & Portofolio PDF Jundan Arya P sedang diunduh...',
             cvUrl: '',
             storyTitle: 'Menghidupkan Identitas Visual Lewat Desain & Gerak',
             storyParagraphs: [
@@ -62,8 +62,24 @@
             ],
             experienceTitle: 'Ringkasan Pengalaman Kerja',
             experiences: [
-                { role: 'Lead Video Editor & Motion Designer', company: 'Lumina Creative Agency Jakarta', period: '2023 — Sekarang' },
-                { role: 'Brand & Visual Graphic Designer', company: 'Karsa Digital Studio', period: '2021 — 2023' }
+                {
+                    role: 'Video Editor & Graphic Designer',
+                    company: 'PT Amerta Indah Otsuka',
+                    period: '',
+                    description: [
+                        'Video Editing & Production',
+                        '• Memproduksi dan mengedit video profesional untuk kebutuhan perusahaan, dokumentasi, serta publikasi internal.',
+                        '• Mendokumentasikan dan mengolah konten visual untuk berbagai kegiatan perusahaan, termasuk event, acara perlombaan, dan kegiatan hiburan karyawan.',
+                        '• Mengembangkan video kreatif dengan teknik editing, motion graphics, visual effects, dan elemen 3D untuk menghasilkan konten yang menarik dan komunikatif.',
+                        '• Mengolah materi audiovisual menjadi tayangan berkualitas dengan memperhatikan alur cerita, komposisi visual, transisi, audio, dan color grading.',
+                        '',
+                        'Graphic Design & Visual Communication',
+                        '• Merancang berbagai kebutuhan desain visual perusahaan, meliputi logo, banner, merchandise, dan desain pakaian.',
+                        '• Membuat desain kaos dan seragam untuk mendukung identitas visual serta kebutuhan kegiatan perusahaan.',
+                        '• Mengembangkan elemen visual berbasis 3D, termasuk desain 3D lettering dan visual branding.',
+                        '• Menghasilkan materi desain yang kreatif, profesional, dan sesuai dengan identitas serta standar visual perusahaan.'
+                    ].join('\n')
+                }
             ]
         },
         skill: {
@@ -535,9 +551,9 @@
         const infoList = document.getElementById('about-info-list');
         if (infoList) {
             infoList.innerHTML = (s.about.infoRows || []).map((row) => `
-                <div class="flex items-center justify-between py-1 gap-2">
-                    <span class="text-slate-400 flex items-center gap-2"><i data-lucide="${escapeHtml(row.icon || 'info')}" class="w-3.5 h-3.5"></i> ${escapeHtml(row.label)}</span>
-                    <span class="text-white font-semibold text-right">${escapeHtml(row.value)}</span>
+                <div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 py-1">
+                    <span class="text-slate-400 flex min-w-0 items-center gap-2"><i data-lucide="${escapeHtml(row.icon || 'info')}" class="w-3.5 h-3.5 shrink-0"></i> ${escapeHtml(row.label)}</span>
+                    <span class="text-white font-semibold text-right max-w-[58%]">${escapeHtml(row.value)}</span>
                 </div>
             `).join('');
         }
@@ -563,11 +579,12 @@
         if (expList) {
             expList.innerHTML = (s.about.experiences || []).map((exp, idx) => `
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-black/25 border border-white/10">
-                    <div>
+                    <div class="min-w-0">
                         <div class="font-bold text-white">${escapeHtml(exp.role)}</div>
                         <div class="text-slate-400">${escapeHtml(exp.company)}</div>
+                        ${exp.description ? `<div class="text-slate-300 mt-2 leading-relaxed whitespace-pre-line">${escapeHtml(exp.description.trim())}</div>` : ''}
                     </div>
-                    <span class="font-mono text-[11px] mt-1 sm:mt-0 ${idx === 0 ? '' : 'text-slate-400'}" ${idx === 0 ? 'style="color: var(--accent-primary);"' : ''}>${escapeHtml(exp.period)}</span>
+                    ${exp.period ? `<span class="font-mono text-[11px] mt-1 sm:mt-0 shrink-0 ${idx === 0 ? '' : 'text-slate-400'}" ${idx === 0 ? 'style="color: var(--accent-primary);"' : ''}>${escapeHtml(exp.period)}</span>` : ''}
                 </div>
             `).join('');
         }
@@ -959,6 +976,7 @@
                                     ${fieldInput('Studio / Agensi', `about.experiences.${i}.company`, exp.company)}
                                     ${fieldInput('Periode', `about.experiences.${i}.period`, exp.period)}
                                 </div>
+                                ${fieldTextarea('Rincian Pengalaman (baris baru untuk tiap poin)', `about.experiences.${i}.description`, exp.description)}
                                 <div class="flex justify-end">
                                     <button type="button" class="editor-mini-btn is-danger" data-editor-remove="aboutExp:${i}">Hapus</button>
                                 </div>

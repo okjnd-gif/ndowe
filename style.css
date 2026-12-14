@@ -1506,6 +1506,11 @@ body.is-fullscreen-mode .macbook-feet {
     object-position: center 72%;
 }
 
+#about-profile-frame {
+    width: 192px;
+    height: 192px;
+}
+
 
 
 
