@@ -5,6 +5,47 @@ if (window.lucide) {
     lucide.createIcons();
 }
 
+(function initBrandHeaderAnimation() {
+    const brandName = document.getElementById('header-brand-name');
+    if (!brandName) return;
+    const fullName = brandName.textContent.trim();
+    const measureName = brandName.cloneNode(true);
+    measureName.removeAttribute('id');
+    Object.assign(measureName.style, {
+        position: 'absolute',
+        visibility: 'hidden',
+        width: 'max-content',
+        whiteSpace: 'nowrap',
+        display: 'inline-block',
+        flex: 'none'
+    });
+    brandName.parentElement.appendChild(measureName);
+    brandName.style.display = 'inline-block';
+    brandName.style.whiteSpace = 'nowrap';
+    brandName.style.flexShrink = '0';
+    brandName.style.width = `${measureName.getBoundingClientRect().width}px`;
+    measureName.remove();
+
+    let position = fullName.length;
+    let deleting = true;
+
+    const animate = () => {
+        if (deleting) {
+            position--;
+            brandName.textContent = fullName.slice(0, position);
+            if (position === 0) deleting = false;
+            window.setTimeout(animate, position === 0 ? 500 : 55);
+        } else {
+            position++;
+            brandName.textContent = fullName.slice(0, position);
+            if (position === fullName.length) deleting = true;
+            window.setTimeout(animate, position === fullName.length ? 1500 : 105);
+        }
+    };
+
+    window.setTimeout(animate, 1800);
+})();
+
 window.homeDynamicPhrases = [
     'editing video yang bercerita',
     'desain grafis yang berkarakter',
