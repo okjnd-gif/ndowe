@@ -2666,27 +2666,12 @@ body.is-edit-mode .layer-edit-chip {
     background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
 }
 
-body.is-edit-mode #macos-bar-edit-btn {
-    border-color: rgba(52, 211, 153, 0.55);
+body.is-edit-mode #macos-menu-edit-btn {
     background: rgba(16, 185, 129, 0.28);
+    color: #fff;
 }
 
 @media (max-width: 640px) {
-    #macos-bar-edit-btn {
-        display: inline-flex !important;
-        position: absolute;
-        z-index: 96;
-        top: 47px;
-        left: 12px;
-        min-height: 27px;
-        padding: 4px 10px;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.16);
-        border: 1px solid rgba(255, 255, 255, 0.26);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        font-size: 10px;
-    }
     .edit-mode-bar {
         bottom: max(12px, env(safe-area-inset-bottom));
         padding: 0.4rem 0.5rem;

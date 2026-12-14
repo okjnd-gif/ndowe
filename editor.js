@@ -735,10 +735,10 @@
         const editBar = document.getElementById('edit-mode-bar');
         if (editBar) editBar.classList.toggle('hidden', !isEditMode);
 
-        const barBtnText = document.getElementById('macos-bar-edit-text');
-        const barBtnIcon = document.getElementById('macos-bar-edit-icon');
-        if (barBtnText) barBtnText.textContent = isEditMode ? 'Editor' : 'Edit';
-        if (barBtnIcon) barBtnIcon.setAttribute('data-lucide', isEditMode ? 'pencil' : 'lock');
+        const menuEditBtn = document.getElementById('macos-menu-edit-btn');
+        if (menuEditBtn) {
+            menuEditBtn.title = isEditMode ? 'Buka Editor Konten' : 'Masuk Mode Edit (Perlu PIN)';
+        }
         if (window.lucide) lucide.createIcons();
     }
 
