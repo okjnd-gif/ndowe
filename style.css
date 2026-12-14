@@ -2848,3 +2848,10 @@ body.is-edit-mode .card-edit-actions {
     background: rgba(244, 63, 94, 0.15);
     color: #fecdd3;
 }
+
+/* Hide the display-mode pill while keeping its action handler intact. */
+#macos-bar-edit-btn,
+#macos-bar-mode-btn {
+    display: none !important;
+}
+
