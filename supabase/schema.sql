@@ -24,3 +24,15 @@ alter table public.contact_messages enable row level security;
 
 -- The Vercel API uses SUPABASE_SERVICE_ROLE_KEY, which bypasses RLS.
 -- No public insert/select policy is intentionally created.
+
+create table if not exists public.portfolio_state (
+    id text primary key default 'default',
+    content jsonb not null default '{}'::jsonb,
+    updated_at timestamptz not null default timezone('utc', now())
+);
+
+alter table public.portfolio_state enable row level security;
+
+insert into storage.buckets (id, name, public)
+values ('portfolio-media', 'portfolio-media', true)
+on conflict (id) do nothing;

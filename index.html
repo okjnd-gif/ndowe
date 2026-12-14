@@ -20,9 +20,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- ======================================================================
-         BAGIAN HTML LENGKAP (STUDIO, MACBOOK AIR M4 & 5 TAB LAYER)
+<!-- ======================================================================
+         BAGIAN HTML LENGKAP (STUDIO, MACBOOK AIR M4 & 6 TAB LAYER)
     ======================================================================= -->
     <div class="studio-environment" id="studio-environment">
 
@@ -143,7 +142,11 @@
                 </div>
 
                 <!-- Viewport Layar Liquid Retina -->
-                <div class="macbook-viewport" id="macbook-viewport" data-active-tab="home">
+                <div class="macbook-viewport is-loading" id="macbook-viewport" data-active-tab="home">
+                    <div id="page-loader" class="page-loader" role="status" aria-label="Memuat portofolio">
+                        <img src="asset/loading.png" alt="" class="page-loader-logo">
+                        <span class="page-loader-track" aria-hidden="true"><span></span></span>
+                    </div>
                     <!-- Background Kipas Radial, Galeri Gambar Wallpaper & Gelombang Warna Home -->
                     <div class="m4-wallpaper-stage" aria-hidden="true">
                         <svg id="m4-pleated-fan-svg" class="pleated-fan-svg transition-opacity duration-700" viewBox="0 0 1200 760" preserveAspectRatio="none"></svg>
@@ -152,7 +155,7 @@
                         <div class="home-color-wave-secondary"></div>
                         <div class="wallpaper-readability-scrim"></div>
                     </div>
-<!-- Bilah Menu macOS & Navigasi 5 Tab Layer -->
+<!-- Bilah Menu macOS & Navigasi 6 Tab Layer -->
                     <header class="absolute top-0 inset-x-0 z-40">
                         <div class="flex items-center justify-between px-4 h-7 text-[11px] font-medium text-white/90 bg-black/30 backdrop-blur-md">
                             <div class="flex items-center gap-3">
@@ -166,10 +169,12 @@
 
                                 <span class="font-bold tracking-tight flex items-center gap-1.5 text-white">
                                     <i data-lucide="aperture" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
-                                    <span>Jundan Arya Pratama</span>
+                                    <span id="header-brand-name">Jundan Arya Pratama</span>
                                 </span>
                                 <span class="hidden sm:inline text-white/75">File</span>
-                                <span class="hidden sm:inline text-white/75">Edit</span>
+                                <button type="button" data-action="open-edit-access" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors cursor-pointer" title="Masuk Mode Edit (Perlu PIN)">
+                                    <span>Edit</span>
+                                </button>
 
                                 <!-- Menu Color dengan Dropdown Pilihan Warna Laptop (Light / Dark) -->
                                 <div class="relative" id="macos-color-menu-wrapper">
@@ -214,6 +219,10 @@
                             </div>
 
                             <div class="flex items-center gap-2.5 sm:gap-3 text-[11px] text-white/90">
+                                <button type="button" data-action="open-edit-access" id="macos-bar-edit-btn" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-[10px] font-semibold text-white transition-all" title="Mode Edit Portofolio (PIN)">
+                                    <i data-lucide="lock" id="macos-bar-edit-icon" class="w-3 h-3"></i>
+                                    <span id="macos-bar-edit-text">Edit</span>
+                                </button>
                                 <button data-action="toggle-display-mode" id="macos-bar-mode-btn" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-[10px] font-semibold text-white transition-all" title="Ubah Tampilan MacBook / Layar Penuh">
                                     <i data-lucide="maximize-2" id="macos-bar-mode-icon" class="w-3 h-3"></i>
                                     <span id="macos-bar-mode-text">Layar Penuh</span>
@@ -232,7 +241,7 @@
                             </div>
                         </div>
 
-                        <!-- Navigasi 5 Tab -->
+                        <!-- Navigasi 6 Tab -->
                         <nav class="flex items-center justify-center px-3 pt-2.5 pb-1">
                             <div class="inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-slate-950/55 backdrop-blur-2xl border border-white/20 shadow-xl max-w-full overflow-x-auto" role="tablist" aria-label="Navigasi Portofolio">
                                 <button data-action="switch-tab" data-tab="home" data-tab-btn="home" class="nav-pill theme-pill-active flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap">
@@ -251,6 +260,10 @@
                                     <i data-lucide="film" class="w-3.5 h-3.5"></i>
                                     <span>Project</span>
                                 </button>
+                                <button data-action="switch-tab" data-tab="colorgrade" data-tab-btn="colorgrade" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
+                                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                                    <span>Color Grade</span>
+                                </button>
                                 <button data-action="switch-tab" data-tab="contact" data-tab-btn="contact" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
                                     <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                                     <span>Get In Touch</span>
@@ -263,52 +276,58 @@
                          TAB LAYER 1: HOME (APPLE-STYLE HERO)
                     ==================================================== -->
                     <section id="layer-home" class="tab-layer active layer-scroll px-6 sm:px-10 lg:px-14 pb-8">
+                        <div class="layer-edit-strip">
+                            <button type="button" class="layer-edit-chip" data-action="open-layer-editor" data-editor-tab="home">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                <span>Edit Layer Home</span>
+                            </button>
+                        </div>
                         <div class="home-hero-layout">
                             <div class="home-hero-copy">
                                 <div class="home-text-reveal home-hero-eyebrow" style="--home-delay: 1;">
                                     <span class="home-status-dot"></span>
-                                    <span>JUNDAN ARYA PRATAMA</span>
+                                    <span id="home-eyebrow-name">JUNDAN ARYA PRATAMA</span>
                                     <span class="home-eyebrow-separator">/</span>
-                                    <span>DESIGN &amp; MOTION</span>
+                                    <span id="home-eyebrow-role">CREATIVE WEB ENGINEER</span>
                                 </div>
 
                                 <h1 class="home-text-reveal home-hero-title" style="--home-delay: 2;">
-                                    Membuat
-                                    <span class="home-color-gradient-text">visual terasa hidup.</span>
+                                    <span id="home-title-prefix">I design motion-first</span>
+                                    <span id="home-title-highlight" class="home-color-gradient-text">interfaces that feel alive.</span>
                                 </h1>
 
                                 <p class="home-text-reveal home-hero-description" style="--home-delay: 3;">
-                                    Saya <strong>Jundan Arya Pratama</strong>, kreator visual yang memadukan
-                                    <span id="home-dynamic-role" class="home-role-word">presisi desain grafis</span>
-                                    dengan ritme video sinematik.
+                                    <span id="home-desc-prefix">Saya</span> <strong id="home-desc-name">Jundan Arya Pratama</strong><span id="home-desc-mid">, kreator yang memadukan</span>
+                                    <span id="home-dynamic-role" class="home-role-word">editing video yang bercerita</span>
+                                    <span id="home-desc-suffix">dengan desain visual yang berkarakter.</span>
                                 </p>
 
                                 <div class="home-text-reveal home-hero-actions" style="--home-delay: 4;">
                                     <button data-action="switch-tab" data-tab="project" class="theme-accent-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold text-sm">
                                         <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                                        <span>Lihat Karya</span>
+                                        <span id="home-primary-btn-label">Lihat Karya</span>
                                     </button>
                                     <button data-action="switch-tab" data-tab="about" class="home-secondary-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl text-white font-semibold text-sm">
                                         <i data-lucide="user-circle" class="w-4 h-4"></i>
-                                        <span>Tentang Saya</span>
+                                        <span id="home-secondary-btn-label">Tentang Saya</span>
                                     </button>
                                 </div>
                             </div>
 
                             <div class="home-text-reveal home-hero-visual" style="--home-delay: 3;">
-                                <img src="asset/logo.png" alt="Logo Jundan Arya Pratama" class="home-hero-image">
+                                <img id="home-hero-img" src="asset/logo.png" alt="Logo Jundan Arya Pratama" class="home-hero-image">
                             </div>
                         </div>
 
                         <div class="home-text-reveal home-hero-footer" style="--home-delay: 5;">
-                            <div class="home-hero-tags">
-                                <span>• Video Editing</span>
-                                <span>• Motion Graphics</span>
-                                <span>• Brand &amp; Graphic Design</span>
+                            <div id="home-hero-tags" class="home-hero-tags">
+                                <span>• Editing video yang bercerita</span>
+                                <span>• Desain visual berkarakter</span>
+                                <span>• Motion yang dinamis</span>
                             </div>
                             <span class="home-scroll-hint">
                                 <i data-lucide="mouse" class="w-3.5 h-3.5"></i>
-                                Scroll / Swipe layar
+                                <span id="home-scroll-hint-text">geser untuk melihat lebih banyak</span>
                             </span>
                         </div>
                     </section>
@@ -320,12 +339,18 @@
                         <div class="max-w-5xl mx-auto pt-3 space-y-6">
                             <div class="smooth-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/15 pb-4" style="--stagger: 1;">
                                 <div>
-                                    <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">02 // PROFIL &amp; TENTANG SAYA</span>
-                                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Profil Kreator</h2>
+                                    <span id="about-kicker" class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">TENTANG SAYA</span>
+                                    <h2 id="about-title" class="text-2xl sm:text-3xl font-bold text-white mt-1">Profil Kreator</h2>
                                 </div>
-                                <span class="text-xs text-slate-300 bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
-                                    Jakarta &amp; Bandung, Indonesia
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="about-location" class="text-xs text-slate-300 bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
+                                        Jakarta &amp; Bandung, Indonesia
+                                    </span>
+                                    <button type="button" class="layer-edit-chip" data-action="open-layer-editor" data-editor-tab="about">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        <span>Edit About Me</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -335,7 +360,7 @@
                                         <div class="relative mb-3.5">
                                             <div class="w-28 h-28 rounded-full p-1 shadow-xl transition-all duration-500" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); box-shadow: 0 0 28px var(--accent-glow);">
                                                 <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 relative">
-                                                    <img src="asset/about/profile.JPG" alt="Foto profil Jundan Arya Pratama" class="profile-photo">
+                                                    <img id="about-profile-img" src="asset/about/profile.JPG" alt="Foto profil Jundan Arya Pratama" class="profile-photo">
                                                 </div>
                                             </div>
                                             <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-950 flex items-center justify-center" title="Tersedia untuk Proyek">
@@ -343,15 +368,15 @@
                                             </span>
                                         </div>
 
-                                        <h3 class="text-xl font-bold text-white">Jundan Arya Pratama, S.Ds.</h3>
-                                        <p class="text-xs font-semibold mt-0.5" style="color: var(--accent-primary);">Senior Graphic Designer &amp; Video Editor</p>
+                                        <h3 id="about-name" class="text-xl font-bold text-white">Jundan Arya Pratama, S.Ds.</h3>
+                                        <p id="about-role" class="text-xs font-semibold mt-0.5" style="color: var(--accent-primary);">Senior Graphic Designer &amp; Video Editor</p>
                                         <div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[11px] font-medium text-emerald-300">
                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                            <span>Available for Freelance &amp; Studio</span>
+                                            <span id="about-availability">Available for Freelance &amp; Studio</span>
                                         </div>
                                     </div>
 
-                                    <div class="space-y-2.5 pt-2 border-t border-white/10 text-xs">
+                                    <div id="about-info-list" class="space-y-2.5 pt-2 border-t border-white/10 text-xs">
                                         <div class="flex items-center justify-between py-1">
                                             <span class="text-slate-400 flex items-center gap-2"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Pengalaman</span>
                                             <span class="text-white font-semibold">5+ Tahun Profesional</span>
@@ -368,11 +393,11 @@
 
                                     <div class="pt-1 flex gap-2">
                                         <button data-action="switch-tab" data-tab="contact" class="theme-accent-btn flex-1 py-2.5 rounded-xl text-xs font-semibold text-white text-center">
-                                            Hubungi Saya
+                                            <span id="about-cta-label">Hubungi Saya</span>
                                         </button>
-                                        <button data-action="show-toast" data-toast-message="CV &amp; Portofolio PDF Jundan Arya Pratama sedang diunduh..." class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
+                                        <button id="about-cv-btn" data-action="show-toast" data-toast-message="CV &amp; Portofolio PDF Jundan Arya Pratama sedang diunduh..." class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
                                             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                                            <span>CV</span>
+                                            <span id="about-cv-label">CV</span>
                                         </button>
                                     </div>
                                 </div>
@@ -380,16 +405,18 @@
                                 <!-- Cerita & Pengalaman -->
                                 <div class="lg:col-span-7 space-y-5">
                                     <div class="smooth-reveal-right rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-3.5" style="--stagger: 3;">
-                                        <h3 class="text-lg font-bold text-white">Menghidupkan Identitas Visual Lewat Desain &amp; Gerak</h3>
-                                        <p class="text-sm text-slate-200/90 leading-relaxed">
-                                            Saya adalah seorang praktisi kreatif multidisiplin yang berfokus pada <strong class="text-white">Desain Grafis</strong> dan <strong class="text-white">Editing Video</strong>. Saya percaya bahwa desain yang kuat bukan sekadar estetika visual, melainkan bagaimana setiap warna, tipografi, dan potongan adegan mampu menyampaikan pesan secara emosional dan tepat sasaran.
-                                        </p>
-                                        <p class="text-sm text-slate-300 leading-relaxed">
-                                            Selama berkarier, saya telah menangani ratusan produksi iklan digital, video profil perusahaan, konten media sosial berkinerja tinggi, hingga perancangan sistem identitas visual (*brand guidelines*) dan kemasan produk.
-                                        </p>
+                                        <h3 id="about-story-title" class="text-lg font-bold text-white">Menghidupkan Identitas Visual Lewat Desain &amp; Gerak</h3>
+                                        <div id="about-story-paragraphs" class="space-y-3.5">
+                                            <p class="text-sm text-slate-200/90 leading-relaxed">
+                                                Saya adalah seorang praktisi kreatif multidisiplin yang berfokus pada Desain Grafis dan Editing Video. Saya percaya bahwa desain yang kuat bukan sekadar estetika visual, melainkan bagaimana setiap warna, tipografi, dan potongan adegan mampu menyampaikan pesan secara emosional dan tepat sasaran.
+                                            </p>
+                                            <p class="text-sm text-slate-300 leading-relaxed">
+                                                Selama berkarier, saya telah menangani ratusan produksi iklan digital, video profil perusahaan, konten media sosial berkinerja tinggi, hingga perancangan sistem identitas visual (brand guidelines) dan kemasan produk.
+                                            </p>
+                                        </div>
                                     </div>
 
-                                    <div class="grid grid-cols-3 gap-3.5 smooth-reveal" style="--stagger: 4;">
+                                    <div id="about-stats-grid" class="grid grid-cols-3 gap-3.5 smooth-reveal" style="--stagger: 4;">
                                         <div class="rounded-2xl bg-white/[0.06] border border-white/15 p-4 text-center">
                                             <div class="text-2xl sm:text-3xl font-extrabold text-white">180+</div>
                                             <div class="text-xs text-slate-300 mt-1">Proyek Selesai</div>
@@ -407,9 +434,9 @@
                                     <div class="smooth-reveal rounded-2xl bg-white/[0.06] border border-white/15 p-5 space-y-3" style="--stagger: 5;">
                                         <h4 class="text-sm font-bold text-white flex items-center gap-2">
                                             <i data-lucide="award" class="w-4 h-4" style="color: var(--accent-primary);"></i>
-                                            <span>Ringkasan Pengalaman Kerja</span>
+                                            <span id="about-experience-title">Ringkasan Pengalaman Kerja</span>
                                         </h4>
-                                        <div class="space-y-2.5 text-xs">
+                                        <div id="about-experience-list" class="space-y-2.5 text-xs">
                                             <div class="flex flex-col sm:flex-row sm:items-center justify-between p-2.5 rounded-xl bg-black/25 border border-white/10">
                                                 <div>
                                                     <div class="font-bold text-white">Lead Video Editor &amp; Motion Designer</div>
@@ -438,13 +465,19 @@
                         <div class="max-w-5xl mx-auto pt-3 space-y-6">
                             <div class="smooth-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/15 pb-4" style="--stagger: 1;">
                                 <div>
-                                    <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">03 // KEAHLIAN &amp; PERANGKAT</span>
-                                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Keahlian Desain &amp; Editing Video</h2>
+                                    <span id="skill-kicker" class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">03 // KEAHLIAN &amp; PERANGKAT</span>
+                                    <h2 id="skill-title" class="text-2xl sm:text-3xl font-bold text-white mt-1">Keahlian Desain &amp; Editing Video</h2>
                                 </div>
-                                <p class="text-xs text-slate-300">Alur kerja pascaproduksi &amp; desain visual standar industri</p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <p id="skill-subtitle" class="text-xs text-slate-300">Alur kerja pascaproduksi &amp; desain visual standar industri</p>
+                                    <button type="button" class="layer-edit-chip" data-action="open-layer-editor" data-editor-tab="skill">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        <span>Edit Skill</span>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div id="skill-groups-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Video Editing & Motion -->
                                 <div class="smooth-reveal-left rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-5" style="--stagger: 2;">
                                     <div class="flex items-center gap-3 pb-3 border-b border-white/10">
@@ -551,8 +584,8 @@
                             </div>
 
                             <div class="smooth-reveal rounded-2xl bg-white/[0.05] border border-white/15 p-4 flex flex-wrap items-center justify-between gap-3" style="--stagger: 4;">
-                                <span class="text-xs font-semibold text-white">Keahlian Pendukung:</span>
-                                <div class="flex flex-wrap gap-2">
+                                <span id="skill-support-label" class="text-xs font-semibold text-white">Keahlian Pendukung:</span>
+                                <div id="skill-support-tags" class="flex flex-wrap gap-2">
                                     <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200">Sound Design &amp; Foley</span>
                                     <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200">Speed Ramping</span>
                                     <span class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-slate-200">Custom LUTs</span>
@@ -570,40 +603,72 @@
                         <div class="max-w-5xl mx-auto pt-3 space-y-6">
                             <div class="smooth-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/15 pb-4" style="--stagger: 1;">
                                 <div>
-                                    <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">04 // PORTOFOLIO KARYA</span>
-                                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Proyek Pilihan</h2>
+                                    <span id="project-kicker" class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">04 // PORTOFOLIO KARYA</span>
+                                    <h2 id="project-title" class="text-2xl sm:text-3xl font-bold text-white mt-1">Proyek Pilihan</h2>
                                 </div>
 
-                                <div class="flex flex-wrap items-center gap-1.5 bg-white/[0.06] p-1 rounded-xl border border-white/15" id="project-filters">
-                                    <button data-action="filter-projects" data-filter="all" class="filter-btn theme-pill-active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Semua</button>
-                                    <button data-action="filter-projects" data-filter="video" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">Video Editing</button>
-                                    <button data-action="filter-projects" data-filter="motion" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">Motion Graphics</button>
-                                    <button data-action="filter-projects" data-filter="design" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">Desain Grafis</button>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5 bg-white/[0.06] p-1 rounded-xl border border-white/15" id="project-filters">
+                                        <button data-action="filter-projects" data-filter="all" class="filter-btn theme-pill-active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Semua</button>
+                                        <button data-action="filter-projects" data-filter="video" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">Video Editing</button>
+                                        <button data-action="filter-projects" data-filter="motion" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">Motion Graphics</button>
+                                        <button data-action="filter-projects" data-filter="design" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">Desain Grafis</button>
+                                    </div>
+                                    <button type="button" class="layer-edit-chip" data-action="open-layer-editor" data-editor-tab="project">
+                                        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                                        <span>Kelola / Upload Proyek</span>
+                                    </button>
                                 </div>
                             </div>
 
-                            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                            <div id="projects-grid" class="project-rails"></div>
                         </div>
                     </section>
 
                     <!-- ====================================================
-                         TAB LAYER 5: GET IN TOUCH (GESER & MUNCUL HALUS)
+                         TAB LAYER 5: COLOR GRADING (GESER & MUNCUL HALUS)
+                    ==================================================== -->
+                    <section id="layer-colorgrade" class="tab-layer layer-scroll px-5 sm:px-10 pb-10">
+                        <div class="max-w-5xl mx-auto pt-3 space-y-6">
+                            <div class="smooth-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/15 pb-4" style="--stagger: 1;">
+                                <div>
+                                    <span id="colorgrade-kicker" class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">05 // COLOR GRADING</span>
+                                    <h2 id="colorgrade-title" class="text-2xl sm:text-3xl font-bold text-white mt-1">Transformasi RAW Log ke Sinematik 8K</h2>
+                                    <p id="colorgrade-subtitle" class="text-sm text-slate-300 mt-2">Bandingkan hasil color grading pada karya Anda. Setiap foto ditampilkan utuh mengikuti rasio aslinya.</p>
+                                </div>
+                                <button type="button" class="layer-edit-chip shrink-0" data-action="open-layer-editor" data-editor-tab="colorgrade">
+                                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                                    <span>Kelola / Upload RAW Log</span>
+                                </button>
+                            </div>
+                            <div id="raw-case-grid" class="raw-case-grid smooth-reveal" style="--stagger: 2;"></div>
+                        </div>
+                    </section>
+
+                                        <!-- ====================================================
+                         TAB LAYER 6: GET IN TOUCH (GESER & MUNCUL HALUS)
                     ==================================================== -->
                     <section id="layer-contact" class="tab-layer layer-scroll px-5 sm:px-10 pb-10">
                         <div class="max-w-5xl mx-auto pt-3 space-y-6">
                             <div class="smooth-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/15 pb-4" style="--stagger: 1;">
                                 <div>
-                                    <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">05 // HUBUNGI SAYA</span>
-                                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Get In Touch</h2>
+                                    <span id="contact-kicker" class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent-primary);">06 // HUBUNGI SAYA</span>
+                                    <h2 id="contact-title" class="text-2xl sm:text-3xl font-bold text-white mt-1">Get In Touch</h2>
                                 </div>
-                                <span class="text-xs text-slate-300">Siap menerima proyek freelance &amp; kolaborasi brand</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="contact-badge" class="text-xs text-slate-300">Siap menerima proyek freelance &amp; kolaborasi brand</span>
+                                    <button type="button" class="layer-edit-chip" data-action="open-layer-editor" data-editor-tab="contact">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                        <span>Edit Kontak</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                                 <div class="lg:col-span-5 smooth-reveal-left space-y-4" style="--stagger: 2;">
                                     <div class="rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-4">
-                                        <h3 class="text-lg font-bold text-white">Mari Diskusikan Ide Visual Anda</h3>
-                                        <p class="text-sm text-slate-300 leading-relaxed">
+                                        <h3 id="contact-intro-title" class="text-lg font-bold text-white">Mari Diskusikan Ide Visual Anda</h3>
+                                        <p id="contact-intro-desc" class="text-sm text-slate-300 leading-relaxed">
                                             Butuh editor video komersial, animasi logo, atau perancangan ulang identitas visual brand Anda? Kirimkan pesan singkat dan saya akan segera merespons.
                                         </p>
 
@@ -614,7 +679,7 @@
                                                 </div>
                                                 <div>
                                                     <div class="text-slate-400">Email</div>
-                                                    <div class="font-semibold text-white">halo@jundanaryapratama.studio</div>
+                                                    <div id="contact-email-display" class="font-semibold text-white">okjnd439@gmail.com</div>
                                                 </div>
                                             </div>
                                             <div class="flex items-center gap-3 text-slate-200">
@@ -623,28 +688,24 @@
                                                 </div>
                                                 <div>
                                                     <div class="text-slate-400">Studio</div>
-                                                    <div class="font-semibold text-white">Jakarta Selatan, Indonesia</div>
+                                                    <div id="contact-studio-display" class="font-semibold text-white">Kota Pasuruan, Indonesia</div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="grid grid-cols-2 gap-3">
-                                        <a href="#behance" data-action="show-toast" data-toast-message="Membuka portofolio Behance..." class="rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 p-3.5 flex items-center gap-3 transition-all">
-                                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center font-bold text-xs">Bē</div>
-                                            <div>
-                                                <div class="text-xs font-bold text-white">Behance</div>
-                                                <div class="text-[10px] text-slate-400">@jundanvisual</div>
-                                            </div>
+                                    <div id="contact-socials-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <a id="contact-wa-link" href="https://wa.me/6285133202006" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 p-3 flex items-center gap-3 transition-all">
+                                            <span class="w-9 h-9 shrink-0 rounded-lg bg-green-500/20 text-green-300 flex items-center justify-center font-bold text-xs">WA</span>
+                                            <span class="min-w-0"><span class="block text-sm font-bold text-white">WhatsApp</span><span id="contact-wa-display" class="block text-xs text-slate-400">0851-3320-2006</span></span>
                                         </a>
-                                        <a href="#youtube" data-action="show-toast" data-toast-message="Membuka Showreel YouTube..." class="rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 p-3.5 flex items-center gap-3 transition-all">
-                                            <div class="w-8 h-8 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center">
-                                                <i data-lucide="youtube" class="w-4 h-4"></i>
-                                            </div>
-                                            <div>
-                                                <div class="text-xs font-bold text-white">YouTube</div>
-                                                <div class="text-[10px] text-slate-400">Jundan Edits</div>
-                                            </div>
+                                        <a id="contact-ig-link" href="https://www.instagram.com/1ndowee/" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 p-3 flex items-center gap-3 transition-all">
+                                            <span class="w-9 h-9 shrink-0 rounded-lg bg-pink-500/20 text-pink-300 flex items-center justify-center"><i data-lucide="instagram" class="w-4 h-4"></i></span>
+                                            <span class="min-w-0"><span class="block text-sm font-bold text-white">Instagram</span><span id="contact-ig-display" class="block text-xs text-slate-400">@1ndowee</span></span>
+                                        </a>
+                                        <a id="contact-tt-link" href="https://www.tiktok.com/@t3lorr" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 p-3 flex items-center gap-3 transition-all">
+                                            <span class="w-9 h-9 shrink-0 rounded-lg bg-cyan-500/20 text-cyan-200 flex items-center justify-center font-bold text-lg">♪</span>
+                                            <span class="min-w-0"><span class="block text-sm font-bold text-white">TikTok</span><span id="contact-tt-display" class="block text-xs text-slate-400">@t3lorr</span></span>
                                         </a>
                                     </div>
                                 </div>
@@ -677,10 +738,16 @@
                                             <textarea id="project-message" rows="4" required placeholder="Tuliskan konsep, durasi, atau kebutuhan desain Anda..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-white/50 transition-colors resize-none"></textarea>
                                         </div>
 
-                                        <button type="submit" class="theme-accent-btn w-full py-3 px-6 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2">
-                                            <i data-lucide="send" class="w-4 h-4"></i>
-                                            <span>Kirim Pesan Sekarang</span>
-                                        </button>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <button type="submit" data-contact-method="whatsapp" class="theme-accent-btn w-full py-3 px-5 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2">
+                                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                                <span id="contact-wa-btn-label">Kirim via WhatsApp</span>
+                                            </button>
+                                            <button type="submit" data-contact-method="email" class="w-full py-3 px-5 rounded-xl border border-white/20 bg-white/[0.06] hover:bg-white/[0.12] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                                <span id="contact-email-btn-label">Kirim via Email</span>
+                                            </button>
+                                        </div>
                                     </form>
                                 </div>
                             </div>
@@ -703,6 +770,7 @@
                                 </div>
                             </div>
                             <div class="p-6 space-y-4">
+                                <div id="modal-media" class="project-modal-media"></div>
                                 <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
                                 <div class="grid grid-cols-2 gap-3 text-xs bg-white/[0.04] p-3.5 rounded-xl border border-white/10">
                                     <div>
@@ -738,7 +806,8 @@
                         <button data-action="switch-tab" data-tab="about" data-space-dot="about" class="space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300" aria-label="Space 2: About Me"></button>
                         <button data-action="switch-tab" data-tab="skill" data-space-dot="skill" class="space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300" aria-label="Space 3: Skill"></button>
                         <button data-action="switch-tab" data-tab="project" data-space-dot="project" class="space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300" aria-label="Space 4: Project"></button>
-                        <button data-action="switch-tab" data-tab="contact" data-space-dot="contact" class="space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300" aria-label="Space 5: Get In Touch"></button>
+                        <button data-action="switch-tab" data-tab="colorgrade" data-space-dot="colorgrade" class="space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300" aria-label="Space 5: Color Grade"></button>
+                        <button data-action="switch-tab" data-tab="contact" data-space-dot="contact" class="space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300" aria-label="Space 6: Get In Touch"></button>
                     </div>
                 </div>
 
@@ -757,7 +826,98 @@
         </div>
     </div>
 
+    <!-- Bar Mengambang Saat Mode Edit Aktif -->
+    <div id="edit-mode-bar" class="edit-mode-bar hidden" role="region" aria-label="Kontrol mode edit">
+        <span class="edit-mode-badge">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Mode Edit Aktif</span>
+        </span>
+        <button type="button" data-action="open-current-layer-editor" class="edit-bar-btn is-primary">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+            <span>Edit Semua Layer</span>
+        </button>
+        <button type="button" data-action="lock-edit-mode" class="edit-bar-btn">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+            <span>Kunci</span>
+        </button>
+    </div>
+
+    <!-- Modal Verifikasi PIN Mode Edit -->
+    <div id="pin-modal" class="fixed inset-0 z-[180] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="w-full max-w-sm rounded-2xl bg-slate-900/95 border border-white/20 shadow-2xl p-6 space-y-4 text-white">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/15" style="background-color: var(--accent-soft-bg); color: var(--accent-primary);">
+                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold">Masukkan PIN Edit</h3>
+                        <p class="text-xs text-slate-400">Verifikasi PIN untuk mengubah isi seluruh layer</p>
+                    </div>
+                </div>
+                <button type="button" data-action="close-pin-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Tutup">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="pin-form" class="space-y-3">
+                <div>
+                    <label for="edit-pin-input" class="block text-xs font-medium text-slate-300 mb-1.5">PIN Akses</label>
+                    <input id="edit-pin-input" type="password" inputmode="numeric" autocomplete="current-password" maxlength="24" required placeholder="Masukkan PIN..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/20 text-sm tracking-[0.25em] text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                </div>
+                <p id="pin-error-msg" class="hidden text-xs text-rose-400 font-medium"></p>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" data-action="close-pin-modal" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors">Batal</button>
+                    <button type="submit" id="pin-submit-btn" class="theme-accent-btn px-4 py-2 rounded-xl text-xs font-semibold text-white">Buka Mode Edit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Editor Lengkap Semua Layer -->
+    <div id="portfolio-editor-modal" class="fixed inset-0 z-[190] hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md">
+        <div class="editor-modal-shell w-full max-w-4xl max-h-[92svh] flex flex-col rounded-2xl bg-slate-950/95 border border-white/20 shadow-2xl overflow-hidden text-white">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-white/15 bg-white/[0.03]">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent-primary);"></i>
+                        <span>Editor Konten Portofolio</span>
+                    </h3>
+                    <p id="editor-storage-status" class="text-[11px] text-slate-400 mt-0.5">Edit semua informasi di setiap layer lalu simpan.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" data-action="reset-portfolio-defaults" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs font-semibold text-rose-200 transition-colors">Reset Default</button>
+                    <button type="button" data-action="close-editor-modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Tutup editor">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="editor-tabs-bar flex items-center gap-1.5 px-5 py-2.5 border-b border-white/10 overflow-x-auto bg-black/30" role="tablist" aria-label="Pilih Layer">
+                <button type="button" data-action="switch-editor-tab" data-editor-tab-btn="home" class="editor-tab-btn is-active">1. Home</button>
+                <button type="button" data-action="switch-editor-tab" data-editor-tab-btn="about" class="editor-tab-btn">2. About Me</button>
+                <button type="button" data-action="switch-editor-tab" data-editor-tab-btn="skill" class="editor-tab-btn">3. Skill</button>
+                <button type="button" data-action="switch-editor-tab" data-editor-tab-btn="project" class="editor-tab-btn">4. Project</button>
+                <button type="button" data-action="switch-editor-tab" data-editor-tab-btn="colorgrade" class="editor-tab-btn">5. Color Grade</button>
+                <button type="button" data-action="switch-editor-tab" data-editor-tab-btn="contact" class="editor-tab-btn">6. Get In Touch</button>
+            </div>
+
+            <div id="editor-modal-body" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-white/15 bg-white/[0.03]">
+                <span class="text-[11px] text-slate-400">Perubahan langsung tampil setelah disimpan.</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" data-action="close-editor-modal" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors">Tutup</button>
+                    <button type="button" id="editor-save-btn" data-action="save-editor-changes" class="theme-accent-btn px-5 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5">
+                        <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                        <span>Simpan Perubahan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Application logic -->
     <script src="script.js"></script>
+    <script src="editor.js"></script>
 </body>
 </html>

@@ -5,24 +5,37 @@ if (window.lucide) {
     lucide.createIcons();
 }
 
+window.homeDynamicPhrases = [
+    'editing video yang bercerita',
+    'desain grafis yang berkarakter',
+    'motion graphics yang dinamis',
+    'color grading yang sinematik'
+];
+
 (function initHomeTextRotator() {
     const roleEl = document.getElementById('home-dynamic-role');
     if (!roleEl) return;
-    const phrases = [
-        'presisi desain grafis',
-        'ritme editing video sinematik',
-        'animasi motion graphics',
-        'pewarnaan & color grading'
-    ];
     let idx = 0;
-    setInterval(() => {
-        roleEl.classList.add('is-switching');
-        setTimeout(() => {
-            idx = (idx + 1) % phrases.length;
-            roleEl.textContent = phrases[idx];
-            roleEl.classList.remove('is-switching');
-        }, 380);
-    }, 3200);
+    let rotationTimer = null;
+    const startRotation = () => {
+        if (rotationTimer) return;
+        rotationTimer = setInterval(() => {
+            const phrases = Array.isArray(window.homeDynamicPhrases) && window.homeDynamicPhrases.length
+                ? window.homeDynamicPhrases
+                : ['editing video yang bercerita'];
+            roleEl.classList.add('is-switching');
+            setTimeout(() => {
+                idx = (idx + 1) % phrases.length;
+                roleEl.textContent = phrases[idx];
+                roleEl.classList.remove('is-switching');
+            }, 380);
+        }, 3200);
+    };
+    if (window.matchMedia('(max-width: 640px)').matches) {
+        window.addEventListener('portfolio:entered', startRotation, { once: true });
+    } else {
+        startRotation();
+    }
 })();
 
 function updateMacOSClock() {
@@ -413,8 +426,8 @@ function toggleDisplayMode() {
     setDisplayMode(isFullscreen ? 'macbook' : 'fullscreen');
 }
 
-// 5. Perpindahan 5 Tab Layer (Animasi Geser macOS Desktop Spaces)
-const tabOrder = ['home', 'about', 'skill', 'project', 'contact'];
+// 5. Perpindahan 6 Tab Layer (Animasi Geser macOS Desktop Spaces)
+const tabOrder = ['home', 'about', 'skill', 'project', 'colorgrade', 'contact'];
 let currentTab = 'home';
 let isTabTransitioning = false;
 
@@ -488,50 +501,7 @@ function stepTab(step) {
     const viewport = document.getElementById('macbook-viewport');
     if (!viewport) return;
 
-    let wheelCooldown = false;
-    let edgeAccumulator = 0;
-    let edgeResetTimer = null;
-
-    viewport.addEventListener('wheel', (e) => {
-        // Jangan pindah tab jika modal proyek sedang terbuka
-        const modal = document.getElementById('project-modal');
-        if (modal && !modal.classList.contains('hidden')) return;
-
-        if (wheelCooldown || isTabTransitioning) return;
-
-        const activeLayer = document.getElementById(`layer-${currentTab}`);
-        if (!activeLayer) return;
-
-        // 1. Trackpad MacBook gestur geser horizontal (dua jari kiri/kanan)
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 28) {
-            e.preventDefault();
-            wheelCooldown = true;
-            stepTab(e.deltaX > 0 ? 1 : -1);
-            setTimeout(() => { wheelCooldown = false; }, 680);
-            return;
-        }
-
-        // 2. Scroll vertikal (mouse wheel / dua jari atas-bawah) saat mencapai batas atas/bawah tab
-        const isScrollable = activeLayer.scrollHeight > activeLayer.clientHeight + 6;
-        const atTop = activeLayer.scrollTop <= 2;
-        const atBottom = activeLayer.scrollTop + activeLayer.clientHeight >= activeLayer.scrollHeight - 4;
-
-        if (!isScrollable || (e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop)) {
-            edgeAccumulator += e.deltaY;
-            clearTimeout(edgeResetTimer);
-            edgeResetTimer = setTimeout(() => { edgeAccumulator = 0; }, 220);
-
-            if (Math.abs(edgeAccumulator) >= 45) {
-                const dir = edgeAccumulator > 0 ? 1 : -1;
-                edgeAccumulator = 0;
-                wheelCooldown = true;
-                stepTab(dir);
-                setTimeout(() => { wheelCooldown = false; }, 680);
-            }
-        } else {
-            edgeAccumulator = 0;
-        }
-    }, { passive: false });
+    // Layer berpindah lewat swipe horizontal atau navigasi tab; wheel hanya menggulir isi layer.
 
     // 3. Dukungan Touch Swipe (Layar Sentuh / Mobile)
     let touchStartX = 0;
@@ -552,7 +522,7 @@ function stepTab(step) {
         trackingTouch = false;
         const target = touchStartTarget;
         touchStartTarget = null;
-        if (target && target.closest('button, a, input, textarea, select, label, [role="tab"], #project-modal')) return;
+        if (target && target.closest('button, a, input, textarea, select, label, [role=tab], #project-modal, .project-carousel, .before-after-showcase')) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         const modal = document.getElementById('project-modal');
@@ -572,175 +542,323 @@ function stepTab(step) {
     document.addEventListener('keydown', (e) => {
         const tag = document.activeElement ? document.activeElement.tagName : '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (document.activeElement?.closest('.project-carousel, .before-after-showcase')) return;
         if (e.key === 'ArrowRight') stepTab(1);
         if (e.key === 'ArrowLeft') stepTab(-1);
     });
 })();
 
-// 6. Data Portofolio Proyek & Filter Kategori
-const projectsData = [
-    {
-        id: 1,
-        category: 'video',
-        categoryLabel: 'Video Editing',
-        title: 'Volt EV — Commercial Automotive Film',
-        client: 'Klien: Volt Motors Indonesia',
-        role: 'Lead Video Editor & Colorist',
-        tools: 'Premiere Pro, DaVinci Resolve',
-        gradient: 'from-sky-600/80 via-slate-900/90 to-slate-950',
-        icon: 'film',
-        duration: '01:45 • 4K 60fps',
-        desc: 'Iklan komersial kendaraan listrik berdurasi 105 detik dengan teknik speed-ramping presisi, desain suara mesin futuristik, dan color grading sinematik.'
-    },
-    {
-        id: 2,
-        category: 'motion',
-        categoryLabel: 'Motion Graphics',
-        title: 'Paket Visual & Motion TechFest 2026',
-        client: 'Klien: Nusantara Tech Summit',
-        role: 'Motion Designer',
-        tools: 'After Effects, Illustrator',
-        gradient: 'from-indigo-600/80 via-slate-900/90 to-slate-950',
-        icon: 'sparkles',
-        duration: 'Broadcast Package',
-        desc: 'Sistem grafis gerak modular meliputi bumper pembuka panggung LED, lower thirds pembicara, dan transisi layar interaktif.'
-    },
-    {
-        id: 3,
-        category: 'design',
-        categoryLabel: 'Desain Grafis',
-        title: 'Identitas Merek & Kemasan "Kala Senja"',
-        client: 'Klien: Kala Senja Roastery',
-        role: 'Brand & Packaging Designer',
-        tools: 'Adobe Illustrator, Photoshop',
-        gradient: 'from-amber-600/80 via-stone-900/90 to-slate-950',
-        icon: 'palette',
-        duration: 'Brand Identity',
-        desc: 'Perancangan logo monogram, sistem tipografi editorial, ilustrasi botani kustom, dan desain kemasan kopi artisan.'
-    },
-    {
-        id: 4,
-        category: 'video',
-        categoryLabel: 'Video Editing',
-        title: 'Dokumenter Pendek: Jejak Tambora',
-        client: 'Klien: Ekspedisi Nusantara',
-        role: 'Offline/Online Editor',
-        tools: 'DaVinci Resolve Studio',
-        gradient: 'from-emerald-600/80 via-slate-900/90 to-slate-950',
-        icon: 'video',
-        duration: '12:20 • Rec.709',
-        desc: 'Penyuntingan film dokumenter alam dengan ritme naratif emosional, restorasi audio lapangan, dan emulasi warna film.'
-    },
-    {
-        id: 5,
-        category: 'motion',
-        categoryLabel: 'Motion Graphics',
-        title: 'Product Launch Video Aplikasi "SakuPro"',
-        client: 'Klien: SakuPro Digital',
-        role: 'UI Motion Animator',
-        tools: 'After Effects, Figma',
-        gradient: 'from-cyan-600/80 via-slate-900/90 to-slate-950',
-        icon: 'layers',
-        duration: '00:45 • App Launch',
-        desc: 'Video peluncuran produk berbasis animasi antarmuka aplikasi yang halus untuk kampanye digital dan App Store.'
-    },
-    {
-        id: 6,
-        category: 'design',
-        categoryLabel: 'Desain Grafis',
-        title: 'Seri Poster Festival "Gelombang Suara"',
-        client: 'Klien: Indie Stage Jakarta',
-        role: 'Graphic Designer',
-        tools: 'Photoshop, Illustrator',
-        gradient: 'from-blue-600/80 via-slate-900/90 to-slate-950',
-        icon: 'image',
-        duration: 'Key Visual & Print',
-        desc: 'Eksplorasi poster kampanye musik dengan manipulasi foto dramatis dan sistem tata letak tipografi modern.'
-    }
+// 6. Galeri proyek (kosong secara default, diisi lewat fitur Edit)
+let projectsData = [];
+
+const projectCategories = [
+    { id: 'video', label: 'Video Editing', icon: 'film' },
+    { id: 'motion', label: 'Motion Graphics', icon: 'sparkles' },
+    { id: 'design', label: 'Desain Grafis', icon: 'palette' }
 ];
+
+function escapeProjectHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getCategoryMeta(categoryId) {
+    return projectCategories.find(c => c.id === categoryId) || projectCategories[0];
+}
 
 function renderProjects(filter = 'all') {
     const grid = document.getElementById('projects-grid');
     if (!grid) return;
+    const categories = filter === 'all' ? projectCategories : projectCategories.filter(category => category.id === filter);
+    grid.dataset.filter = filter;
 
-    const filtered = filter === 'all'
-        ? projectsData
-        : projectsData.filter(p => p.category === filter);
+    const matchingTotal = categories.reduce((sum, cat) => {
+        return sum + projectsData.filter(project => project.category === cat.id).length;
+    }, 0);
 
-    grid.innerHTML = filtered.map((proj, idx) => `
-        <article data-action="open-project-modal" data-project-id="${proj.id}" class="smooth-reveal group cursor-pointer rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] backdrop-blur-xl border border-white/15 overflow-hidden transition-all duration-300 flex flex-col" style="--stagger: ${idx + 2};">
-            <div class="h-36 bg-gradient-to-br ${proj.gradient} p-4 relative flex flex-col justify-between overflow-hidden">
-                <div class="flex items-center justify-between z-10">
-                    <span class="px-2.5 py-1 rounded-md bg-black/45 backdrop-blur-md text-[10px] font-semibold text-white border border-white/15">
-                        ${proj.categoryLabel}
-                    </span>
-                    <span class="text-[10px] font-mono text-white/85 bg-black/35 px-2 py-0.5 rounded">
-                        ${proj.duration}
-                    </span>
-                </div>
-                <div class="my-auto mx-auto w-10 h-10 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                    <i data-lucide="${proj.icon}" class="w-4 h-4"></i>
-                </div>
-                <div class="h-1 w-full bg-black/40 rounded-full overflow-hidden">
-                    <div class="h-full w-2/3 bg-white/70 rounded-full group-hover:w-full transition-all duration-500"></div>
-                </div>
+    if (matchingTotal === 0) {
+        const emptyLabel = filter === 'all'
+            ? 'Belum ada karya yang diunggah'
+            : `Belum ada karya di kategori ${getCategoryMeta(filter).label}`;
+        grid.innerHTML = `
+            <div class="empty-state-box">
+                <i data-lucide="folder-open" class="w-8 h-8 text-slate-400"></i>
+                <h4>${escapeProjectHtml(emptyLabel)}</h4>
+                <p>Masuk ke mode Edit menggunakan PIN untuk mengunggah video atau desain karya Anda sendiri.</p>
+                <button type="button" class="layer-edit-chip" data-action="open-layer-editor" data-editor-tab="project">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                    <span>Tambah / Upload Karya</span>
+                </button>
             </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+    }
 
-            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                <div>
-                    <h3 class="text-sm font-bold text-white line-clamp-1">${proj.title}</h3>
-                    <p class="text-xs text-slate-300 mt-1 line-clamp-2 leading-relaxed">${proj.desc}</p>
-                </div>
-                <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
-                    <span class="text-slate-400 font-mono truncate max-w-[68%]">${proj.tools}</span>
-                    <span class="font-semibold inline-flex items-center gap-1" style="color: var(--accent-primary);">
-                        Detail <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
-                    </span>
-                </div>
-            </div>
-        </article>
-    `).join('');
+    const visibleCategories = filter === 'all'
+        ? categories.filter(cat => projectsData.some(project => project.category === cat.id))
+        : categories;
 
+    grid.innerHTML = visibleCategories.map((category, categoryIndex) => {
+        const items = projectsData.filter(project => project.category === category.id);
+        const railId = `project-rail-${category.id}`;
+        return `
+            <section class="project-rail-section smooth-reveal" data-project-category="${category.id}" style="--stagger: ${categoryIndex + 3};" aria-label="${escapeProjectHtml(category.label)}">
+                <div class="project-rail-heading">
+                    <div class="project-rail-title-wrap">
+                        <span class="project-rail-icon"><i data-lucide="${category.icon}" class="w-4 h-4"></i></span>
+                        <div><h3>${escapeProjectHtml(category.label)}</h3><span>${items.length} karya</span></div>
+                    </div>
+                    <div class="project-rail-controls">
+                        <span class="project-drag-hint">Geser untuk melihat karya</span>
+                        <button type="button" data-action="scroll-project-rail" data-target="${railId}" data-direction="-1" aria-label="Geser ${escapeProjectHtml(category.label)} ke kiri"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                        <button type="button" data-action="scroll-project-rail" data-target="${railId}" data-direction="1" aria-label="Geser ${escapeProjectHtml(category.label)} ke kanan"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+                <div class="project-carousel ${category.id === 'design' ? 'is-design-rail is-coverflow' : category.id === 'video' ? 'is-coverflow' : ''}" id="${railId}" tabindex="0" role="region" aria-label="Karya ${escapeProjectHtml(category.label)}">
+                    ${items.map(project => `
+                        <article class="project-card" data-project-card="${escapeProjectHtml(project.id)}">
+                            <div class="project-card-media ${project.mediaType === 'image' ? 'is-image' : 'is-video'}">
+                                ${project.mediaType === 'image'
+                                    ? `<img data-media-src="${escapeProjectHtml(project.src)}" src="${project.src.startsWith('idb://') ? '' : escapeProjectHtml(project.src)}" alt="${escapeProjectHtml(project.title)}" loading="lazy" decoding="async">`
+                                    : `<video class="project-video-preview" muted playsinline preload="none" data-src="${escapeProjectHtml(project.src)}" aria-label="Pratinjau ${escapeProjectHtml(project.title)}"></video><div class="project-video-placeholder"><i data-lucide="${escapeProjectHtml(project.icon || category.icon)}" class="w-8 h-8"></i><span>Pratinjau video</span></div><button type="button" class="project-play-button" data-action="play-project-video" data-project-id="${escapeProjectHtml(project.id)}" aria-label="Putar ${escapeProjectHtml(project.title)}"><i data-lucide="play" class="w-5 h-5 fill-current"></i></button>`}
+                                <span class="project-card-category">${escapeProjectHtml(project.categoryLabel || category.label)}</span>
+                            </div>
+                            <div class="project-card-info">
+                                <div><h4>${escapeProjectHtml(project.title)}</h4><p>${escapeProjectHtml(project.desc)}</p></div>
+                                <button type="button" class="project-detail-button" data-action="open-project-modal" data-project-id="${escapeProjectHtml(project.id)}">Detail <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></button>
+                                <div class="card-edit-actions">
+                                    <button type="button" class="card-edit-btn" data-action="edit-project-item" data-project-id="${escapeProjectHtml(project.id)}"><i data-lucide="pencil" class="w-3 h-3"></i><span>Edit</span></button>
+                                    <button type="button" class="card-edit-btn is-danger" data-action="delete-project-item" data-project-id="${escapeProjectHtml(project.id)}"><i data-lucide="trash-2" class="w-3 h-3"></i><span>Hapus</span></button>
+                                </div>
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+            </section>
+        `;
+    }).join('');
+
+    if (typeof window.hydrateMediaElements === 'function') {
+        window.hydrateMediaElements(grid);
+    }
+    bindProjectCarouselDrag();
+    bindProjectVideoPosters();
     if (window.lucide) lucide.createIcons();
 }
 
+window.setProjectsData = function setProjectsData(items) {
+    projectsData = Array.isArray(items) ? items : [];
+    const activeFilterBtn = document.querySelector('.filter-btn.theme-pill-active');
+    const activeFilter = activeFilterBtn ? activeFilterBtn.getAttribute('data-filter') : 'all';
+    renderProjects(activeFilter || 'all');
+};
+
+function bindProjectCarouselDrag() {
+    document.querySelectorAll('.project-carousel').forEach(carousel => {
+        if (carousel.dataset.dragBound === 'true') return;
+        carousel.dataset.dragBound = 'true';
+        let startX = 0;
+        let startScroll = 0;
+        let dragging = false;
+        carousel.addEventListener('pointerdown', event => {
+            if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button, video')) return;
+            startX = event.clientX;
+            startScroll = carousel.scrollLeft;
+            dragging = true;
+            carousel.classList.add('is-dragging');
+            carousel.setPointerCapture(event.pointerId);
+        });
+        carousel.addEventListener('pointermove', event => {
+            if (!dragging) return;
+            if (Math.abs(event.clientX - startX) > 4) event.preventDefault();
+            carousel.scrollLeft = startScroll - (event.clientX - startX);
+        });
+        const stop = () => { dragging = false; carousel.classList.remove('is-dragging'); };
+        carousel.addEventListener('pointerup', stop);
+        carousel.addEventListener('pointercancel', stop);
+        carousel.addEventListener('lostpointercapture', stop);
+        carousel.addEventListener('keydown', event => {
+            if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+            event.preventDefault();
+            carousel.scrollBy({ left: event.key === 'ArrowRight' ? 320 : -320, behavior: 'smooth' });
+        });
+        if (carousel.classList.contains('is-coverflow')) bindProjectCoverflow(carousel);
+    });
+}
+
+function bindProjectCoverflow(rail) {
+    let framePending = false;
+    const update = () => {
+        if (framePending) return;
+        framePending = true;
+        requestAnimationFrame(() => {
+            framePending = false;
+            const cards = [...rail.querySelectorAll('.project-card')];
+            if (!cards.length) return;
+            const cardWidth = cards[0].offsetWidth;
+            const sideSpace = Math.max(0, (rail.clientWidth - cardWidth) / 2);
+            if (Math.abs(parseFloat(rail.style.paddingLeft || '0') - sideSpace) > 1) {
+                rail.style.paddingLeft = `${sideSpace}px`;
+                rail.style.paddingRight = `${sideSpace}px`;
+                requestAnimationFrame(update);
+                return;
+            }
+            const railRect = rail.getBoundingClientRect();
+            const center = railRect.left + rail.clientWidth / 2;
+            const step = cardWidth + parseFloat(getComputedStyle(rail).gap || '0');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const offset = (rect.left + rect.width / 2 - center) / step;
+                const distance = Math.min(1.35, Math.abs(offset));
+                card.style.setProperty('--cover-scale', (1 - Math.min(distance, 1) * .16).toFixed(3));
+                card.style.setProperty('--cover-rotate', `${(-Math.sign(offset) * Math.min(distance, 1) * 34).toFixed(1)}deg`);
+                card.style.setProperty('--cover-depth', `${((1 - Math.min(distance, 1)) * 34).toFixed(1)}px`);
+                card.style.setProperty('--cover-opacity', (1 - Math.min(distance, 1) * .24).toFixed(3));
+                card.style.zIndex = String(30 - Math.round(distance * 10));
+                card.classList.toggle('is-centered', distance < .14);
+            });
+        });
+    };
+    rail.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+}
+
+function initBeforeAfterSlider() {
+    document.querySelectorAll('[data-raw-compare]').forEach(compare => {
+        const frame = compare.querySelector('.raw-compare-frame');
+        if (!frame) return;
+        let dragging = false;
+        const setPosition = clientX => {
+            const bounds = frame.getBoundingClientRect();
+            const value = Math.max(0, Math.min(100, ((clientX - bounds.left) / bounds.width) * 100));
+            frame.style.setProperty('--compare-position', `${value}%`);
+            frame.setAttribute('aria-valuenow', String(Math.round(value)));
+        };
+        frame.addEventListener('pointerdown', event => {
+            event.preventDefault();
+            dragging = true;
+            frame.setPointerCapture(event.pointerId);
+            setPosition(event.clientX);
+        });
+        frame.addEventListener('pointermove', event => {
+            if (dragging) setPosition(event.clientX);
+        });
+        const stopDragging = () => { dragging = false; };
+        frame.addEventListener('pointerup', stopDragging);
+        frame.addEventListener('pointercancel', stopDragging);
+        frame.addEventListener('keydown', event => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            const current = Number(frame.getAttribute('aria-valuenow')) || 50;
+            const next = event.key === 'Home' ? 0 : event.key === 'End' ? 100 : current + (event.key === 'ArrowRight' ? 2 : -2);
+            const value = Math.max(0, Math.min(100, next));
+            frame.style.setProperty('--compare-position', `${value}%`);
+            frame.setAttribute('aria-valuenow', String(value));
+        });
+    });
+}
 function filterProjects(category) {
     document.querySelectorAll('.filter-btn').forEach(btn => {
-        if (btn.getAttribute('data-filter') === category) {
-            btn.classList.add('theme-pill-active', 'font-semibold');
-            btn.classList.remove('text-slate-300', 'font-medium');
-        } else {
-            btn.classList.remove('theme-pill-active', 'font-semibold');
-            btn.classList.add('text-slate-300', 'font-medium');
-        }
+        const selected = btn.getAttribute('data-filter') === category;
+        btn.classList.toggle('theme-pill-active', selected);
+        btn.classList.toggle('font-semibold', selected);
+        btn.classList.toggle('text-slate-300', !selected);
+        btn.classList.toggle('font-medium', !selected);
     });
     renderProjects(category);
 }
 
 renderProjects('all');
+initBeforeAfterSlider();
 
+function bindProjectVideoPosters() {
+    if (!('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.project-carousel').forEach(rail => {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                observer.unobserve(entry.target);
+                loadProjectVideoSource(entry.target);
+            });
+        }, { root: rail, rootMargin: '0px 260px 0px 260px' });
+        rail.querySelectorAll('.project-video-preview').forEach(video => observer.observe(video));
+    });
+}
+
+async function loadProjectVideoSource(video) {
+    if (video.dataset.sourceRequested === 'true' || !video.dataset.src) return;
+    video.dataset.sourceRequested = 'true';
+    let resolvedSrc = video.dataset.src;
+    if (typeof window.resolveMediaUrl === 'function') {
+        resolvedSrc = await window.resolveMediaUrl(resolvedSrc);
+    }
+    if (!resolvedSrc) return;
+    video.addEventListener('loadedmetadata', () => {
+        if (video.readyState < 2 && video.duration > 0) {
+            try { video.currentTime = Math.min(.04, video.duration); } catch (_) { /* Keep the poster frame optional. */ }
+        }
+    }, { once: true });
+    video.addEventListener('loadeddata', () => {
+        video.closest('.project-card-media')?.querySelector('.project-video-placeholder')?.classList.add('is-hidden');
+    }, { once: true });
+    video.src = resolvedSrc;
+    video.preload = 'metadata';
+    video.load();
+}
+async function playProjectVideo(button) {
+    const card = button.closest('.project-card');
+    const video = card?.querySelector('.project-video-preview');
+    if (!video) return;
+    await loadProjectVideoSource(video);
+    video.controls = true;
+    video.classList.add('is-playing');
+    card.querySelector('.project-video-placeholder')?.classList.add('is-hidden');
+    button.classList.add('is-hidden');
+    video.play().catch(() => showToast('Video belum dapat diputar. Coba lagi sebentar.'));
+}
+
+function scrollProjectRail(button) {
+    const rail = document.getElementById(button.dataset.target);
+    if (!rail) return;
+    const card = rail.querySelector('.project-card');
+    const gap = parseFloat(getComputedStyle(rail).gap || '0');
+    const step = rail.classList.contains('is-coverflow') && card
+        ? card.offsetWidth + gap
+        : Math.max(280, rail.clientWidth * 0.78);
+    rail.scrollBy({ left: Number(button.dataset.direction) * step, behavior: 'smooth' });
+}
 // 7. Modal Detail Proyek, Toast Notifikasi, Form & Salin Kode Sumber
-function openProjectModal(projectId) {
-    const proj = projectsData.find(p => p.id === projectId);
+async function openProjectModal(projectId) {
+    const proj = projectsData.find(p => String(p.id) === String(projectId));
     if (!proj) return;
-
     const modal = document.getElementById('project-modal');
-    const banner = document.getElementById('modal-banner');
-    banner.className = `h-44 sm:h-52 relative flex flex-col justify-between p-5 bg-gradient-to-br ${proj.gradient}`;
-
-    document.getElementById('modal-category-badge').textContent = `${proj.categoryLabel} • ${proj.duration}`;
+    document.getElementById('modal-banner').className = 'project-modal-banner';
+    document.getElementById('modal-category-badge').textContent = `${proj.categoryLabel} · ${proj.duration}`;
     document.getElementById('modal-title').textContent = proj.title;
     document.getElementById('modal-client').textContent = proj.client;
     document.getElementById('modal-desc').textContent = proj.desc;
     document.getElementById('modal-role').textContent = proj.role;
     document.getElementById('modal-tools').textContent = proj.tools;
-
+    const media = document.getElementById('modal-media');
+    const resolvedSrc = typeof window.resolveMediaUrl === 'function'
+        ? await window.resolveMediaUrl(proj.src)
+        : proj.src;
+    media.innerHTML = proj.mediaType === 'video'
+        ? `<video src="${escapeProjectHtml(resolvedSrc)}" controls playsinline preload="metadata" aria-label="${escapeProjectHtml(proj.title)}"></video>`
+        : `<img src="${escapeProjectHtml(resolvedSrc)}" alt="${escapeProjectHtml(proj.title)}" loading="lazy">`;
     modal.classList.remove('hidden');
     modal.classList.add('flex');
 }
 
 function closeProjectModal() {
     const modal = document.getElementById('project-modal');
+    modal.querySelectorAll('video').forEach(video => video.pause());
     modal.classList.add('hidden');
     modal.classList.remove('flex');
 }
@@ -762,50 +880,35 @@ function showToast(message) {
     }, 3400);
 }
 
-async function handleContactSubmit(e) {
-    e.preventDefault();
+window.portfolioContactConfig = {
+    email: 'okjnd439@gmail.com',
+    whatsappNumber: '6285133202006'
+};
 
+function handleContactSubmit(e) {
+    e.preventDefault();
     const form = e.currentTarget || e.target;
     const name = document.getElementById('sender-name').value.trim();
     const email = document.getElementById('sender-email').value.trim();
     const type = document.getElementById('project-type').value;
     const message = document.getElementById('project-message').value.trim();
-    const submitButton = form.querySelector('button[type="submit"]');
-    const submitLabel = submitButton?.querySelector('span');
-    const defaultLabel = submitLabel?.textContent || 'Kirim Pesan Sekarang';
+    const method = e.submitter?.dataset.contactMethod || 'whatsapp';
+    const body = `Halo, saya ${name}.\nEmail: ${email}\nKategori layanan: ${type}\n\nDeskripsi proyek:\n${message}`;
+    const targetEmail = (window.portfolioContactConfig && window.portfolioContactConfig.email) || 'okjnd439@gmail.com';
+    const targetWa = ((window.portfolioContactConfig && window.portfolioContactConfig.whatsappNumber) || '6285133202006').replace(/[^0-9]/g, '');
 
-    if (window.location.protocol === 'file:') {
-        showToast(`Preview lokal: pesan dari ${name} siap dikirim setelah deploy ke Vercel.`);
-        form.reset();
+    if (method === 'email') {
+        const subject = `Permintaan proyek: ${type}`;
+        window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast('Draf email sudah dibuka. Periksa lalu kirim dari aplikasi email.');
         return;
     }
 
-    if (submitButton) submitButton.disabled = true;
-    if (submitLabel) submitLabel.textContent = 'Mengirim...';
-
-    try {
-        const response = await fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, serviceType: type, message })
-        });
-        const result = await response.json().catch(() => ({}));
-
-        if (!response.ok) {
-            throw new Error(result.error || 'Pesan gagal dikirim.');
-        }
-
-        showToast(result.message || `Terima kasih ${name}! Pesan berhasil dikirim.`);
-        form.reset();
-    } catch (error) {
-        console.error('Contact form submission failed:', error);
-        showToast('Pesan belum terkirim. Periksa konfigurasi Supabase di Vercel.');
-    } finally {
-        if (submitButton) submitButton.disabled = false;
-        if (submitLabel) submitLabel.textContent = defaultLabel;
-    }
+    const whatsappUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(body)}`;
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) window.location.href = whatsappUrl;
+    showToast('WhatsApp dibuka dengan pesan proyek yang sudah disiapkan.');
 }
-
 function copyFullSourceCode() {
     try {
         const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
@@ -861,7 +964,13 @@ document.addEventListener('click', (event) => {
             filterProjects(actionTarget.dataset.filter);
             break;
         case 'open-project-modal':
-            openProjectModal(Number(actionTarget.dataset.projectId));
+            openProjectModal(actionTarget.dataset.projectId);
+            break;
+        case 'play-project-video':
+            playProjectVideo(actionTarget);
+            break;
+        case 'scroll-project-rail':
+            scrollProjectRail(actionTarget);
             break;
         case 'close-project-modal':
             closeProjectModal();
@@ -947,12 +1056,10 @@ const viewport = document.getElementById('macbook-viewport');
         phoneNav.classList.add("phone-bottom-nav");
         viewport.appendChild(phoneNav);
     }
-    const deviceIsland = viewport.parentElement?.querySelector('.macbook-notch');
-    if (deviceIsland) deviceIsland.insertAdjacentHTML('afterbegin', '<span class="island-live-icon">&#9835;</span><span class="island-live-arrow">&#8617;</span><span class="island-live-count">91 M</span>');
     const lock = document.createElement('section');
     lock.className = 'phone-lock-screen';
     lock.setAttribute('aria-label', 'Layar kunci');
-    lock.innerHTML = '<div class="phone-lock-status"><span>● ● ●</span><span>Wi-Fi　▰</span></div><div class="phone-lock-island"><i></i></div><div class="phone-lock-mark">▣</div><div class="phone-lock-date"></div><div class="phone-lock-time"></div><div class="phone-lock-bottom"><span class="phone-lock-shortcut" aria-hidden="true">▮</span><span class="phone-lock-shortcut" aria-hidden="true">◉</span></div><div class="phone-lock-hint">Geser ke atas untuk membuka</div><div class="phone-lock-home-indicator"></div>';
+    lock.innerHTML = '<div class="phone-lock-status"><span>● ● ●</span><span>Wi-Fi　▰</span></div><div class="phone-lock-mark">▣</div><div class="phone-lock-date"></div><div class="phone-lock-time"></div><div class="phone-lock-bottom"><span class="phone-lock-shortcut" aria-hidden="true">▮</span><span class="phone-lock-shortcut" aria-hidden="true">◉</span></div><div class="phone-lock-hint">Geser ke atas untuk membuka</div><div class="phone-lock-home-indicator"></div>';
     viewport.appendChild(lock);
 
     const dateEl = lock.querySelector('.phone-lock-date');
@@ -998,6 +1105,7 @@ const viewport = document.getElementById('macbook-viewport');
         playUnlockChime();
         lock.classList.add('is-unlocking');
         viewport.classList.add('phone-is-unlocked');
+        window.dispatchEvent(new Event('portfolio:entered'));
         setTimeout(() => lock.remove(), 650);
     };
     let startY = 0;
@@ -1007,4 +1115,44 @@ const viewport = document.getElementById('macbook-viewport');
     lock.addEventListener('touchend', event => {
         if (event.changedTouches.length === 1 && startY - event.changedTouches[0].clientY > 55) unlock();
     }, { passive:true });
+})();
+// Hide the initial loader when the page is ready; always recover from a stalled remote resource.
+(function initPageLoader() {
+    const loader = document.getElementById('page-loader');
+    const viewport = document.getElementById('macbook-viewport');
+    if (!loader) {
+        if (viewport) viewport.classList.remove('is-loading');
+        return;
+    }
+    let hidden = false;
+    const startedAt = performance.now();
+    const hideLoader = () => {
+        if (hidden) return;
+        hidden = true;
+        if (viewport) viewport.classList.remove('is-loading');
+        loader.classList.add('is-hidden');
+        setTimeout(() => loader.remove(), 500);
+    };
+    const fallback = setTimeout(hideLoader, 15000);
+    const onReady = () => {
+        clearTimeout(fallback);
+        const remaining = Math.max(0, 3000 - (performance.now() - startedAt));
+        setTimeout(hideLoader, remaining);
+    };
+    if (document.readyState === 'complete') onReady();
+    else window.addEventListener('load', onReady, { once: true });
+})();
+// Pause decorative wallpaper motion briefly while the user scrolls to keep scrolling responsive.
+(function initScrollPerformance() {
+    const viewport = document.getElementById('macbook-viewport');
+    if (!viewport) return;
+    let settleTimer;
+    const markScrolling = () => {
+        viewport.classList.add('is-scrolling');
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => viewport.classList.remove('is-scrolling'), 180);
+    };
+    viewport.addEventListener('scroll', markScrolling, { passive: true, capture: true });
+    viewport.addEventListener('wheel', markScrolling, { passive: true });
+    viewport.addEventListener('touchmove', markScrolling, { passive: true });
 })();

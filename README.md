@@ -9,9 +9,10 @@ Portfolio statis dengan form kontak yang menyimpan pesan ke Supabase melalui Ver
 3. Tambahkan environment variables berikut di Vercel:
    - SUPABASE_URL
    - SUPABASE_SERVICE_ROLE_KEY
+   - EDIT_PIN (opsional, default: 122708)
 4. Deploy ulang setelah environment variables tersimpan.
 
-SUPABASE_SERVICE_ROLE_KEY hanya digunakan di serverless function dan tidak boleh dimasukkan ke HTML, CSS, atau JavaScript browser.
+SUPABASE_SERVICE_ROLE_KEY dan EDIT_PIN hanya digunakan di serverless function dan tidak boleh dimasukkan ke HTML, CSS, atau JavaScript browser.
 
 ## Siapkan Supabase
 
