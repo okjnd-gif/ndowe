@@ -69,14 +69,10 @@ window.homeDynamicPhrases = [
                 idx = (idx + 1) % phrases.length;
                 roleEl.textContent = phrases[idx];
                 roleEl.classList.remove('is-switching');
-            }, 380);
+            }, 180);
         }, 3200);
     };
-    if (window.matchMedia('(max-width: 640px)').matches) {
-        window.addEventListener('portfolio:entered', startRotation, { once: true });
-    } else {
-        startRotation();
-    }
+    startRotation();
 })();
 
 function updateMacOSClock() {
@@ -92,69 +88,7 @@ function updateMacOSClock() {
 updateMacOSClock();
 setInterval(updateMacOSClock, 15000);
 
-// 2. Generator Wallpaper Kipas Radial MacBook Air M4 (Utuh Tanpa Terpotong)
-function buildPleatedFanWallpaper() {
-    const svg = document.getElementById('m4-pleated-fan-svg');
-    if (!svg) return;
-
-    const originX = 1140;
-    const originY = 755;
-    const totalBlades = 32;
-    const startAngle = -195;
-    const endAngle = -72;
-    const step = (endAngle - startAngle) / totalBlades;
-
-    let defs = `
-        <defs>
-            <linearGradient id="bladeGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="var(--wp-blade-highlight)" stop-opacity="0.96"/>
-                <stop offset="42%" stop-color="var(--wp-blade-light)" stop-opacity="0.9"/>
-                <stop offset="80%" stop-color="var(--wp-blade-mid)" stop-opacity="0.88"/>
-                <stop offset="100%" stop-color="var(--wp-blade-dark)" stop-opacity="0.98"/>
-            </linearGradient>
-            <linearGradient id="bladeGradShadow" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="var(--wp-bg-deep)" stop-opacity="0.95"/>
-                <stop offset="60%" stop-color="var(--wp-blade-dark)" stop-opacity="0.72"/>
-                <stop offset="100%" stop-color="var(--wp-blade-light)" stop-opacity="0.35"/>
-            </linearGradient>
-        </defs>
-    `;
-
-    let bladesMarkup = '';
-    for (let i = 0; i < totalBlades; i++) {
-        const angle1 = startAngle + i * step;
-        const angle2 = angle1 + step * 1.24;
-        const rad1 = (angle1 * Math.PI) / 180;
-        const rad2 = (angle2 * Math.PI) / 180;
-
-        const radius = 1520 - (i % 3) * 35;
-        const x1 = originX + Math.cos(rad1) * radius;
-        const y1 = originY + Math.sin(rad1) * radius;
-        const x2 = originX + Math.cos(rad2) * radius;
-        const y2 = originY + Math.sin(rad2) * radius;
-
-        const ctrlAngle = (angle1 + angle2) / 2;
-        const ctrlRad = (ctrlAngle * Math.PI) / 180;
-        const cx = originX + Math.cos(ctrlRad) * (radius * 1.06);
-        const cy = originY + Math.sin(ctrlRad) * (radius * 1.06);
-
-        bladesMarkup += `
-            <path d="M ${originX} ${originY} L ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)} Z"
-                  fill="url(#bladeGradMain)"
-                  stroke="var(--wp-bg-deep)"
-                  stroke-width="2.2"
-                  opacity="${(0.78 + (i % 4) * 0.05).toFixed(2)}" />
-            <path d="M ${originX} ${originY} L ${x1.toFixed(1)} ${y1.toFixed(1)} L ${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2).toFixed(1)} Z"
-                  fill="url(#bladeGradShadow)"
-                  opacity="0.46" />
-        `;
-    }
-
-    svg.innerHTML = defs + bladesMarkup;
-}
-buildPleatedFanWallpaper();
-
-// 3. Pengaturan Terpisah: Warna Bodi Laptop (Light / Dark) & Warna Background MacBook
+// 2. 5 Varian Wallpaper MacBook Air M4 & Warna Aksen Terpadu
 const laptopBodyThemes = {
     light: {
         name: 'Light',
@@ -178,132 +112,84 @@ const laptopBodyThemes = {
 
 const backgroundThemes = {
     skyblue: {
-        name: 'M4 Sky Blue',
-        type: 'fan',
-        thumb: 'linear-gradient(135deg, #0b2d48, #38bdf8)',
-        wpDeep: '#041320',
-        wpMid: '#0b2d48',
-        bladeDark: '#072238',
-        bladeMid: '#3a7ca5',
-        bladeLight: '#a8d5ee',
-        bladeHighlight: '#e3f4fc',
-        accentPrimary: '#38bdf8',
-        accentSecondary: '#0284c7',
-        accentGlow: 'rgba(56, 189, 248, 0.38)',
-        accentSoftBg: 'rgba(56, 189, 248, 0.15)',
-        accentBorder: 'rgba(125, 211, 252, 0.35)'
-    },
-    mbp_ribbon: {
-        name: 'Liquid Chroma',
+        name: 'Sky Blue',
         type: 'image',
-        imageUrl: 'asset/wallpaper/2.png',
-        wpDeep: '#07080a',
-        wpMid: '#181b20',
-        bladeDark: '#0d0f12',
-        bladeMid: '#4b5563',
-        bladeLight: '#9ca3af',
-        bladeHighlight: '#f3f4f6',
-        accentPrimary: '#e2e8f0',
-        accentSecondary: '#64748b',
-        accentGlow: 'rgba(226, 232, 240, 0.32)',
-        accentSoftBg: 'rgba(226, 232, 240, 0.14)',
-        accentBorder: 'rgba(226, 232, 240, 0.35)'
+        imageUrl: 'asset/wallpaper/m4-skyblue.webp?v=2',
+        wpDeep: '#020b12',
+        wpMid: '#0a293a',
+        bladeDark: '#061f2e',
+        bladeMid: '#346582',
+        bladeLight: '#8ccce4',
+        bladeHighlight: '#dbefed',
+        accentPrimary: '#63c5ea',
+        accentSecondary: '#346582',
+        accentGlow: 'rgba(99, 197, 234, 0.36)',
+        accentSoftBg: 'rgba(99, 197, 234, 0.16)',
+        accentBorder: 'rgba(140, 204, 228, 0.38)'
     },
-    big_sur: {
-        name: 'Ocean Sunset',
+    starlight: {
+        name: 'Starlight Gold',
         type: 'image',
-        imageUrl: 'asset/wallpaper/3.png',
-        wpDeep: '#082542',
-        wpMid: '#1d4ed8',
-        bladeDark: '#0c355e',
-        bladeMid: '#f97316',
-        bladeLight: '#fb923c',
-        bladeHighlight: '#ffedd5',
-        accentPrimary: '#fb923c',
-        accentSecondary: '#ea580c',
-        accentGlow: 'rgba(251, 146, 60, 0.38)',
-        accentSoftBg: 'rgba(251, 146, 60, 0.16)',
-        accentBorder: 'rgba(253, 186, 116, 0.35)'
+        imageUrl: 'asset/wallpaper/m4-starlight.webp?v=2',
+        wpDeep: '#120901',
+        wpMid: '#472d08',
+        bladeDark: '#2a1a04',
+        bladeMid: '#89611b',
+        bladeLight: '#f9c841',
+        bladeHighlight: '#fef3c7',
+        accentPrimary: '#f9c841',
+        accentSecondary: '#c57f14',
+        accentGlow: 'rgba(249, 200, 65, 0.38)',
+        accentSoftBg: 'rgba(249, 200, 65, 0.16)',
+        accentBorder: 'rgba(253, 224, 71, 0.4)'
     },
-    chroma_swirl: {
-        name: 'Neon Aurora',
+    teal: {
+        name: 'Aqua Teal',
         type: 'image',
-        imageUrl: 'asset/wallpaper/4.png',
-        wpDeep: '#12061c',
-        wpMid: '#4c1d95',
-        bladeDark: '#2e1065',
-        bladeMid: '#ec4899',
-        bladeLight: '#f43f5e',
-        bladeHighlight: '#ffe4e6',
-        accentPrimary: '#f43f5e',
-        accentSecondary: '#db2777',
-        accentGlow: 'rgba(244, 63, 94, 0.38)',
-        accentSoftBg: 'rgba(244, 63, 94, 0.16)',
-        accentBorder: 'rgba(253, 164, 175, 0.35)'
+        imageUrl: 'asset/wallpaper/m4-teal.webp?v=2',
+        wpDeep: '#011114',
+        wpMid: '#073c42',
+        bladeDark: '#042529',
+        bladeMid: '#107d88',
+        bladeLight: '#49dfd8',
+        bladeHighlight: '#a1efee',
+        accentPrimary: '#2fe0dc',
+        accentSecondary: '#107d88',
+        accentGlow: 'rgba(47, 224, 220, 0.36)',
+        accentSoftBg: 'rgba(47, 224, 220, 0.16)',
+        accentBorder: 'rgba(161, 239, 238, 0.38)'
     },
-    monterey_glow: {
-        name: 'Midnight Curves',
+    cobalt: {
+        name: 'Cobalt Blue',
         type: 'image',
-        imageUrl: 'asset/wallpaper/7.png',
-        wpDeep: '#09030e',
-        wpMid: '#3b0764',
-        bladeDark: '#1e0536',
-        bladeMid: '#c026d3',
-        bladeLight: '#fb7185',
-        bladeHighlight: '#ffedd5',
-        accentPrimary: '#fb7185',
-        accentSecondary: '#c026d3',
-        accentGlow: 'rgba(251, 113, 133, 0.38)',
-        accentSoftBg: 'rgba(251, 113, 133, 0.16)',
-        accentBorder: 'rgba(253, 164, 175, 0.35)'
-    },
-    spider_shadow: {
-        name: 'Spider-Man',
-        type: 'image',
-        imageUrl: 'asset/wallpaper/5.png',
-        wpDeep: '#050507',
-        wpMid: '#24080c',
-        bladeDark: '#120406',
-        bladeMid: '#dc2626',
-        bladeLight: '#38bdf8',
+        imageUrl: 'asset/wallpaper/m4-cobalt.webp?v=2',
+        wpDeep: '#020618',
+        wpMid: '#0a205c',
+        bladeDark: '#061440',
+        bladeMid: '#11428b',
+        bladeLight: '#52b4fb',
         bladeHighlight: '#e0f2fe',
-        accentPrimary: '#ef4444',
-        accentSecondary: '#b91c1c',
-        accentGlow: 'rgba(239, 68, 68, 0.38)',
-        accentSoftBg: 'rgba(239, 68, 68, 0.16)',
-        accentBorder: 'rgba(252, 165, 165, 0.35)'
+        accentPrimary: '#52b4fb',
+        accentSecondary: '#1d4ed8',
+        accentGlow: 'rgba(82, 180, 251, 0.38)',
+        accentSoftBg: 'rgba(82, 180, 251, 0.16)',
+        accentBorder: 'rgba(147, 197, 253, 0.4)'
     },
-    midnight_silk: {
-        name: 'Dark Silk',
+    indigo: {
+        name: 'Electric Indigo',
         type: 'image',
-        imageUrl: 'asset/wallpaper/8.png',
-        wpDeep: '#090914',
-        wpMid: '#1e1b4b',
-        bladeDark: '#111029',
-        bladeMid: '#4f46e5',
-        bladeLight: '#a5b4fc',
-        bladeHighlight: '#e0e7ff',
-        accentPrimary: '#818cf8',
-        accentSecondary: '#4f46e5',
-        accentGlow: 'rgba(129, 140, 248, 0.38)',
-        accentSoftBg: 'rgba(129, 140, 248, 0.16)',
-        accentBorder: 'rgba(165, 180, 252, 0.35)'
-    },
-    autumn_street: {
-        name: 'Autumn Street',
-        type: 'image',
-        imageUrl: 'asset/wallpaper/6.png',
-        wpDeep: '#1a0c04',
-        wpMid: '#7c2d12',
-        bladeDark: '#431407',
-        bladeMid: '#ea580c',
-        bladeLight: '#fdba74',
-        bladeHighlight: '#ffedd5',
-        accentPrimary: '#f97316',
-        accentSecondary: '#c2410c',
-        accentGlow: 'rgba(249, 115, 22, 0.38)',
-        accentSoftBg: 'rgba(249, 115, 22, 0.16)',
-        accentBorder: 'rgba(253, 186, 116, 0.35)'
+        imageUrl: 'asset/wallpaper/m4-indigo.webp?v=1',
+        wpDeep: '#03020c',
+        wpMid: '#141042',
+        bladeDark: '#0c0930',
+        bladeMid: '#4030dc',
+        bladeLight: '#3870ef',
+        bladeHighlight: '#7ce0ff',
+        accentPrimary: '#5b8cff',
+        accentSecondary: '#4030dc',
+        accentGlow: 'rgba(91, 140, 255, 0.42)',
+        accentSoftBg: 'rgba(99, 102, 241, 0.2)',
+        accentBorder: 'rgba(124, 224, 255, 0.44)'
     }
 };
 
@@ -311,62 +197,69 @@ function buildWallpaperMenu() {
     const list = document.getElementById('wallpaper-model-list');
     if (!list) return;
     list.innerHTML = Object.entries(backgroundThemes).map(([key, item]) => {
-        const bgStyle = item.type === 'image'
-            ? `background-image: url('${item.imageUrl}'); background-size: cover; background-position: center;`
-            : `background: ${item.thumb};`;
+        const bgStyle = `background-image: url('${item.imageUrl}'); background-size: cover; background-position: center;`;
         return `
-            <button type="button" data-action="set-background-theme" data-background-key="${key}" data-bg-btn="${key}" class="wp-model-card group relative rounded-xl overflow-hidden border border-white/15 hover:border-sky-400 text-left transition-all">
-                <div class="h-12 w-full" style="${bgStyle}"></div>
-                <div class="px-2 py-1 bg-slate-950/90 text-[10px] font-medium text-white truncate">${item.name}</div>
+            <button type="button" data-action="set-background-theme" data-background-key="${key}" data-bg-btn="${key}" class="wp-model-card group relative rounded-xl overflow-hidden border border-white/15 hover:border-white/50 text-left transition-all">
+                <div class="h-14 w-full relative overflow-hidden" style="${bgStyle}"></div>
+                <div class="px-2 py-1.5 bg-slate-950/90 text-[10px] font-medium text-white truncate flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${item.accentPrimary};"></span>
+                    <span class="truncate">${item.name}</span>
+                </div>
             </button>
         `;
     }).join('');
 }
 buildWallpaperMenu();
 
-function toggleWallpaperMenu(e) {
-    if (e) e.stopPropagation();
-    closeColorMenu();
-    const dropdown = document.getElementById('macos-wallpaper-dropdown');
-    const btn = document.getElementById('macos-wallpaper-menu-btn');
-    if (!dropdown) return;
-    const isHidden = dropdown.classList.contains('hidden');
-    dropdown.classList.toggle('hidden', !isHidden);
-    if (btn) btn.classList.toggle('bg-white/20', isHidden);
+const topbarMenus = {
+    file: { wrapperId: 'macos-file-menu-wrapper', dropdownId: 'macos-file-dropdown', buttonId: 'macos-file-menu-btn' },
+    color: { wrapperId: 'macos-color-menu-wrapper', dropdownId: 'macos-color-dropdown', buttonId: 'macos-color-menu-btn' },
+    wallpaper: { wrapperId: 'macos-wallpaper-menu-wrapper', dropdownId: 'macos-wallpaper-dropdown', buttonId: 'macos-wallpaper-menu-btn' },
+    render: { wrapperId: 'macos-render-menu-wrapper', dropdownId: 'macos-render-dropdown', buttonId: 'macos-render-menu-btn' },
+};
+
+function closeAllTopbarMenus(exceptKey = null) {
+    Object.entries(topbarMenus).forEach(([key, cfg]) => {
+        if (key === exceptKey) return;
+        const dropdown = document.getElementById(cfg.dropdownId);
+        const btn = document.getElementById(cfg.buttonId);
+        if (dropdown) dropdown.classList.add('hidden');
+        if (btn) {
+            btn.classList.remove('bg-white/20');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
 }
 
-function closeWallpaperMenu() {
-    const dropdown = document.getElementById('macos-wallpaper-dropdown');
-    const btn = document.getElementById('macos-wallpaper-menu-btn');
-    if (dropdown) dropdown.classList.add('hidden');
-    if (btn) btn.classList.remove('bg-white/20');
-}
-function toggleColorMenu(e) {
+function toggleTopbarMenu(menuKey, e) {
     if (e) e.stopPropagation();
-    closeWallpaperMenu();
-    const dropdown = document.getElementById('macos-color-dropdown');
-    const btn = document.getElementById('macos-color-menu-btn');
+    const cfg = topbarMenus[menuKey];
+    if (!cfg) return;
+    closeAllTopbarMenus(menuKey);
+    const dropdown = document.getElementById(cfg.dropdownId);
+    const btn = document.getElementById(cfg.buttonId);
     if (!dropdown) return;
-    const isHidden = dropdown.classList.contains('hidden');
-    dropdown.classList.toggle('hidden', !isHidden);
-    if (btn) btn.classList.toggle('bg-white/20', isHidden);
-}
-
-function closeColorMenu() {
-    const dropdown = document.getElementById('macos-color-dropdown');
-    const btn = document.getElementById('macos-color-menu-btn');
-    if (dropdown) dropdown.classList.add('hidden');
-    if (btn) btn.classList.remove('bg-white/20');
+    const willOpen = dropdown.classList.contains('hidden');
+    dropdown.classList.toggle('hidden', !willOpen);
+    if (btn) {
+        btn.classList.toggle('bg-white/20', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
 }
 
 document.addEventListener('click', (e) => {
-    const wrapper = document.getElementById('macos-color-menu-wrapper');
-    if (wrapper && !wrapper.contains(e.target)) {
-        closeColorMenu();
+    const insideAnyMenu = Object.values(topbarMenus).some((cfg) => {
+        const wrapper = document.getElementById(cfg.wrapperId);
+        return wrapper && wrapper.contains(e.target);
+    });
+    if (!insideAnyMenu) {
+        closeAllTopbarMenus();
     }
-    const wpWrapper = document.getElementById('macos-wallpaper-menu-wrapper');
-    if (wpWrapper && !wpWrapper.contains(e.target)) {
-        closeWallpaperMenu();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeAllTopbarMenus();
     }
 });
 
@@ -393,6 +286,7 @@ function setBackgroundTheme(bgKey) {
     const wallpaperStage = document.querySelector('.m4-wallpaper-stage');
     if (wallpaperStage) {
         wallpaperStage.classList.toggle('is-image-wallpaper', theme.type === 'image');
+        wallpaperStage.dataset.wallpaperTheme = bgKey;
     }
 
     if (theme.type === 'image' && customImg && fanSvg) {
@@ -409,7 +303,7 @@ function setBackgroundTheme(bgKey) {
     document.querySelectorAll('[data-bg-btn]').forEach((btn) => {
         const isMatch = btn.getAttribute('data-bg-btn') === bgKey;
         btn.classList.toggle('ring-2', isMatch);
-        btn.classList.toggle('ring-sky-400', isMatch);
+        btn.classList.toggle('ring-white/80', isMatch);
     });
 
     const activeLabel = document.getElementById('active-finish-label');
@@ -420,7 +314,11 @@ function setBackgroundTheme(bgKey) {
         `;
     }
 
-    closeWallpaperMenu();
+    try {
+        localStorage.setItem('ndowe_wallpaper_theme_v1', bgKey);
+    } catch (_) { /* ignore */ }
+
+    closeAllTopbarMenus();
 }
 
 function setLaptopBodyTheme(mode) {
@@ -439,12 +337,58 @@ function setLaptopBodyTheme(mode) {
         icon.classList.toggle('hidden', icon.getAttribute('data-body-check') !== mode);
     });
 
-    closeColorMenu();
+    try {
+        localStorage.setItem('ndowe_body_theme_v1', mode);
+    } catch (_) { /* ignore */ }
+
+    closeAllTopbarMenus();
 }
 
-// Inisialisasi default: Bodi Laptop Light & Background Sky Blue
-setLaptopBodyTheme('light');
-setBackgroundTheme('skyblue');
+function setBackgroundAnimation(mode, notify = false) {
+    const isEnabled = mode !== 'off';
+    const normalized = isEnabled ? 'on' : 'off';
+
+    document.body.classList.toggle('bg-animation-off', !isEnabled);
+
+    document.querySelectorAll('[data-bg-anim-btn]').forEach((btn) => {
+        btn.classList.toggle('bg-white/10', btn.getAttribute('data-bg-anim-btn') === normalized);
+    });
+    document.querySelectorAll('[data-bg-anim-check]').forEach((icon) => {
+        icon.classList.toggle('hidden', icon.getAttribute('data-bg-anim-check') !== normalized);
+    });
+
+    const statusDot = document.getElementById('render-status-dot');
+    if (statusDot) {
+        statusDot.classList.toggle('bg-emerald-400', isEnabled);
+        statusDot.classList.toggle('bg-slate-400', !isEnabled);
+        statusDot.title = isEnabled ? 'Animasi Background: ON' : 'Animasi Background: OFF';
+    }
+
+    try {
+        localStorage.setItem('ndowe_bg_animation_v1', normalized);
+    } catch (_) { /* ignore */ }
+
+    closeAllTopbarMenus();
+    if (notify) {
+        showToast(isEnabled ? 'Animasi background: ON' : 'Animasi background: OFF');
+    }
+}
+
+// Inisialisasi tema & animasi tersimpan atau default: Bodi Laptop Light, Sky Blue, Animasi ON
+let initialBodyTheme = 'light';
+let initialWallpaperTheme = 'skyblue';
+let initialBgAnimation = 'on';
+try {
+    const savedBody = localStorage.getItem('ndowe_body_theme_v1');
+    const savedWp = localStorage.getItem('ndowe_wallpaper_theme_v1');
+    const savedBgAnim = localStorage.getItem('ndowe_bg_animation_v1');
+    if (savedBody && laptopBodyThemes[savedBody]) initialBodyTheme = savedBody;
+    if (savedWp && backgroundThemes[savedWp]) initialWallpaperTheme = savedWp;
+    if (savedBgAnim === 'on' || savedBgAnim === 'off') initialBgAnimation = savedBgAnim;
+} catch (_) { /* ignore */ }
+setLaptopBodyTheme(initialBodyTheme);
+setBackgroundTheme(initialWallpaperTheme);
+setBackgroundAnimation(initialBgAnimation, false);
 
 // 4. Pengalih Tampilan MacBook & Layar Penuh
 let isFullscreen = false;
@@ -462,8 +406,117 @@ const tabOrder = ['home', 'about', 'skill', 'project', 'colorgrade', 'contact'];
 let currentTab = 'home';
 let isTabTransitioning = false;
 
+let tabTransitionTimer = null;
+let lastExitingLayer = null;
+
+const tabTypewriterSelectors = {
+    about: '#about-kicker, #about-title, #about-name, #about-role, #about-story-title, #about-story-paragraphs p, #about-experience-title',
+    skill: '#skill-kicker, #skill-title, #skill-subtitle, #skill-groups-grid h3, #skill-groups-grid p, #skill-support-label',
+    project: '#project-kicker, #project-title, #projects-grid .project-rail-title-wrap h3',
+    colorgrade: '#colorgrade-kicker, #colorgrade-title, #colorgrade-subtitle, #raw-case-grid .before-after-heading h3, #raw-case-grid .before-after-heading p',
+    contact: '#contact-kicker, #contact-title, #contact-badge, #contact-intro-title, #contact-intro-desc',
+};
+
+const activeTypewriterRuns = new Map();
+
+function cancelTabTypewriter(tabKey) {
+    const timers = activeTypewriterRuns.get(tabKey);
+    if (timers) {
+        timers.forEach((id) => clearTimeout(id));
+        activeTypewriterRuns.delete(tabKey);
+    }
+    const layer = document.getElementById(`layer-${tabKey}`);
+    if (!layer) return;
+    layer.querySelectorAll('[data-typewriter-active="1"]').forEach((el) => {
+        if (typeof el._typewriterFullText === 'string') {
+            el.textContent = el._typewriterFullText;
+        }
+        el.classList.remove('is-typing');
+        el.style.minHeight = '';
+        delete el.dataset.typewriterActive;
+    });
+}
+
+function cancelAllTabTypewriters() {
+    Object.keys(tabTypewriterSelectors).forEach((key) => cancelTabTypewriter(key));
+}
+window.cancelAllTabTypewriters = cancelAllTabTypewriters;
+
+function startTabTypewriter(tabKey) {
+    cancelTabTypewriter(tabKey);
+    const selector = tabTypewriterSelectors[tabKey];
+    if (!selector) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const layer = document.getElementById(`layer-${tabKey}`);
+    if (!layer) return;
+    const targets = Array.from(layer.querySelectorAll(selector)).filter((el) => {
+        const text = (el.textContent || '').trim();
+        return text.length > 0;
+    });
+    if (!targets.length) return;
+
+    const timers = [];
+    activeTypewriterRuns.set(tabKey, timers);
+
+    targets.forEach((el, index) => {
+        const fullText = (el.textContent || '').replace(/\s+/g, ' ').trim();
+        const rect = el.getBoundingClientRect();
+        if (rect.height > 0) {
+            el.style.minHeight = `${Math.ceil(rect.height)}px`;
+        }
+        el._typewriterFullText = fullText;
+        el.dataset.typewriterActive = '1';
+        el.textContent = '';
+
+        const len = fullText.length;
+        const stepSize = len > 110 ? 4 : (len > 45 ? 2 : 1);
+        const totalSteps = Math.max(1, Math.ceil(len / stepSize));
+        const stepInterval = Math.max(11, Math.min(24, Math.round(520 / totalSteps)));
+        const startDelay = Math.min(index * 55, 260);
+        let pos = 0;
+
+        const finishEl = () => {
+            el.textContent = fullText;
+            el.classList.remove('is-typing');
+            el.style.minHeight = '';
+            delete el.dataset.typewriterActive;
+        };
+
+        const tick = () => {
+            if (el.dataset.typewriterActive !== '1') return;
+            pos = Math.min(len, pos + stepSize);
+            el.textContent = fullText.slice(0, pos);
+            if (pos >= len) {
+                finishEl();
+                return;
+            }
+            const nextId = setTimeout(tick, stepInterval);
+            timers.push(nextId);
+        };
+
+        const startId = setTimeout(() => {
+            if (el.dataset.typewriterActive !== '1') return;
+            el.classList.add('is-typing');
+            tick();
+        }, startDelay);
+        timers.push(startId);
+    });
+}
+
+function syncFileMenuActiveTab(targetTab) {
+    document.querySelectorAll('[data-file-tab-btn]').forEach((btn) => {
+        btn.classList.toggle('bg-white/10', btn.getAttribute('data-file-tab-btn') === targetTab);
+    });
+    document.querySelectorAll('[data-file-tab-check]').forEach((icon) => {
+        icon.classList.toggle('hidden', icon.getAttribute('data-file-tab-check') !== targetTab);
+    });
+}
+syncFileMenuActiveTab('home');
+
 function switchTab(targetTab) {
-    if (targetTab === currentTab || isTabTransitioning) return;
+    closeAllTopbarMenus();
+    if (targetTab === currentTab) return;
 
     const oldIndex = tabOrder.indexOf(currentTab);
     const newIndex = tabOrder.indexOf(targetTab);
@@ -474,28 +527,47 @@ function switchTab(targetTab) {
     const newLayer = document.getElementById(`layer-${targetTab}`);
     if (!oldLayer || !newLayer) return;
 
+    if (tabTransitionTimer) {
+        clearTimeout(tabTransitionTimer);
+        tabTransitionTimer = null;
+    }
+    if (lastExitingLayer && lastExitingLayer !== newLayer && lastExitingLayer !== oldLayer) {
+        lastExitingLayer.classList.remove('exiting-left', 'exiting-right', 'is-entering');
+    }
+
+    cancelTabTypewriter(currentTab);
+
     isTabTransitioning = true;
 
     const viewport = document.getElementById('macbook-viewport');
-    if (viewport) viewport.setAttribute('data-active-tab', targetTab);
+    if (viewport) {
+        viewport.classList.add('is-tab-transitioning');
+        viewport.setAttribute('data-active-tab', targetTab);
+    }
 
     newLayer.style.transition = 'none';
-    newLayer.classList.remove('active', 'exiting-left', 'exiting-right', 'enter-from-left', 'enter-from-right');
-    newLayer.classList.add(direction === 'next' ? 'enter-from-right' : 'enter-from-left');
+    newLayer.classList.remove('active', 'exiting-left', 'exiting-right', 'enter-from-left', 'enter-from-right', 'is-entering');
+    newLayer.classList.add('is-entering', direction === 'next' ? 'enter-from-right' : 'enter-from-left');
     newLayer.scrollTop = 0;
     void newLayer.offsetWidth;
     newLayer.style.transition = '';
 
-    oldLayer.classList.remove('active', 'enter-from-left', 'enter-from-right');
+    oldLayer.classList.remove('active', 'enter-from-left', 'enter-from-right', 'is-entering');
     oldLayer.classList.add(direction === 'next' ? 'exiting-left' : 'exiting-right');
+    lastExitingLayer = oldLayer;
 
     newLayer.classList.remove('enter-from-left', 'enter-from-right');
     newLayer.classList.add('active');
+    startTabTypewriter(targetTab);
 
-    setTimeout(() => {
+    tabTransitionTimer = setTimeout(() => {
         oldLayer.classList.remove('exiting-left', 'exiting-right');
+        newLayer.classList.remove('is-entering');
+        if (viewport) viewport.classList.remove('is-tab-transitioning');
+        lastExitingLayer = null;
         isTabTransitioning = false;
-    }, 680);
+        tabTransitionTimer = null;
+    }, 250);
 
     document.querySelectorAll('.nav-pill').forEach((btn) => {
         const isMatch = btn.getAttribute('data-tab-btn') === targetTab;
@@ -512,9 +584,11 @@ function switchTab(targetTab) {
     document.querySelectorAll('.space-dot').forEach((dot) => {
         const isMatch = dot.getAttribute('data-space-dot') === targetTab;
         dot.className = isMatch
-            ? 'space-dot w-5 h-1.5 rounded-full bg-white transition-all duration-300'
-            : 'space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300';
+            ? 'space-dot w-5 h-1.5 rounded-full bg-white transition-all duration-150'
+            : 'space-dot w-1.5 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-150';
     });
+
+    syncFileMenuActiveTab(targetTab);
 
     currentTab = targetTab;
 }
@@ -527,12 +601,123 @@ function stepTab(step) {
     }
 }
 
-// Kontrol Scroll Mouse Wheel, Trackpad MacBook & Touch Swipe untuk Berpindah Tab Layar
+// Kontrol Geser Mouse Drag, Scroll Horizontal / Shift+Wheel & Touch Swipe untuk Berpindah Tab Layar
 (function initMacBookScrollAndSwipe() {
     const viewport = document.getElementById('macbook-viewport');
     if (!viewport) return;
 
-    // Layer berpindah lewat swipe horizontal atau navigasi tab; wheel hanya menggulir isi layer.
+    const interactiveIgnoreSelector = 'button, a, input, textarea, select, label, option, video, audio, [role=tab], [role=slider], [contenteditable], #project-modal, .macos-menu-dropdown, .project-carousel, .before-after-showcase, .raw-compare';
+
+    const isOverlayOpen = () => {
+        const modal = document.getElementById('project-modal');
+        const pinModal = document.getElementById('pin-modal');
+        const editorModal = document.getElementById('portfolio-editor-modal');
+        return Boolean(
+            (modal && !modal.classList.contains('hidden')) ||
+            (pinModal && !pinModal.classList.contains('hidden')) ||
+            (editorModal && !editorModal.classList.contains('hidden'))
+        );
+    };
+
+    // 1. Geser Layar Menggunakan Mouse Drag (Klik kiri & geser kiri/kanan)
+    let mouseDragging = false;
+    let mouseMoved = false;
+    let mouseStartX = 0;
+    let mouseStartY = 0;
+    let mouseLastX = 0;
+    let mouseLastY = 0;
+    let activeDragLayer = null;
+
+    const resetMouseDrag = () => {
+        if (!mouseDragging) return;
+        mouseDragging = false;
+        viewport.classList.remove('is-mouse-swiping');
+        if (activeDragLayer) {
+            activeDragLayer.style.transition = '';
+            activeDragLayer.style.transform = '';
+            activeDragLayer = null;
+        }
+        mouseMoved = false;
+    };
+
+    viewport.addEventListener('dragstart', (e) => {
+        const target = e.target instanceof Element ? e.target : null;
+        if (target && target.closest(interactiveIgnoreSelector)) return;
+        e.preventDefault();
+    });
+
+    viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || isTabTransitioning || isOverlayOpen()) return;
+        const target = e.target instanceof Element ? e.target : null;
+        if (target && target.closest(interactiveIgnoreSelector)) return;
+        mouseDragging = true;
+        mouseMoved = false;
+        mouseStartX = mouseLastX = e.clientX;
+        mouseStartY = mouseLastY = e.clientY;
+        activeDragLayer = document.getElementById(`layer-${currentTab}`);
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!mouseDragging) return;
+        mouseLastX = e.clientX;
+        mouseLastY = e.clientY;
+        const dx = mouseLastX - mouseStartX;
+        const dy = mouseLastY - mouseStartY;
+
+        if (!mouseMoved) {
+            if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) {
+                resetMouseDrag();
+                return;
+            }
+            if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                mouseMoved = true;
+                viewport.classList.add('is-mouse-swiping');
+                if (window.getSelection) {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount) sel.removeAllRanges();
+                }
+            }
+        }
+
+        if (mouseMoved && activeDragLayer) {
+            const clamped = Math.max(-120, Math.min(120, dx * 0.35));
+            activeDragLayer.style.transition = 'none';
+            activeDragLayer.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        }
+    });
+
+    window.addEventListener('mouseup', () => {
+        if (!mouseDragging) return;
+        const dx = mouseLastX - mouseStartX;
+        const dy = mouseLastY - mouseStartY;
+        const wasSwipe = mouseMoved && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35;
+        resetMouseDrag();
+        if (wasSwipe && !isTabTransitioning && !isOverlayOpen()) {
+            stepTab(dx < 0 ? 1 : -1);
+        }
+    });
+
+    window.addEventListener('blur', resetMouseDrag);
+
+    // 2. Dukungan Horizontal Trackpad / Shift + Mouse Wheel
+    let wheelCooldownUntil = 0;
+    viewport.addEventListener('wheel', (e) => {
+        if (isTabTransitioning || isOverlayOpen()) return;
+        const now = performance.now();
+        if (now < wheelCooldownUntil) return;
+        const target = e.target instanceof Element ? e.target : null;
+        if (target && target.closest('.project-carousel, .before-after-showcase, .raw-compare')) return;
+
+        const horizontalDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.4
+            ? e.deltaX
+            : (e.shiftKey && Math.abs(e.deltaY) > 18 ? e.deltaY : 0);
+
+        if (Math.abs(horizontalDelta) > 28) {
+            e.preventDefault();
+            wheelCooldownUntil = now + 320;
+            stepTab(horizontalDelta > 0 ? 1 : -1);
+        }
+    }, { passive: false });
 
     // 3. Dukungan Touch Swipe (Layar Sentuh / Mobile)
     let touchStartX = 0;
@@ -553,11 +738,10 @@ function stepTab(step) {
         trackingTouch = false;
         const target = touchStartTarget;
         touchStartTarget = null;
-        if (target && target.closest('button, a, input, textarea, select, label, [role=tab], #project-modal, .project-carousel, .before-after-showcase')) return;
+        if (target && target.closest(interactiveIgnoreSelector)) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        const modal = document.getElementById('project-modal');
-        if (modal && !modal.classList.contains('hidden')) return;
+        if (isOverlayOpen()) return;
 
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
             stepTab(dx < 0 ? 1 : -1);
@@ -916,22 +1100,71 @@ window.portfolioContactConfig = {
     whatsappNumber: '6285133202006'
 };
 
-function handleContactSubmit(e) {
+async function handleContactSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget || e.target;
     const name = document.getElementById('sender-name').value.trim();
     const email = document.getElementById('sender-email').value.trim();
     const type = document.getElementById('project-type').value;
     const message = document.getElementById('project-message').value.trim();
-    const method = e.submitter?.dataset.contactMethod || 'whatsapp';
+    const submitter = e.submitter;
+    const method = submitter?.dataset.contactMethod || 'whatsapp';
     const body = `Halo, saya ${name}.\nEmail: ${email}\nKategori layanan: ${type}\n\nDeskripsi proyek:\n${message}`;
     const targetEmail = (window.portfolioContactConfig && window.portfolioContactConfig.email) || 'okjnd439@gmail.com';
     const targetWa = ((window.portfolioContactConfig && window.portfolioContactConfig.whatsappNumber) || '6285133202006').replace(/[^0-9]/g, '');
 
     if (method === 'email') {
-        const subject = `Permintaan proyek: ${type}`;
-        window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        showToast('Draf email sudah dibuka. Periksa lalu kirim dari aplikasi email.');
+        const subject = `Permintaan Proyek: ${type} — ${name}`;
+        const labelEl = document.getElementById('contact-email-btn-label');
+        const originalLabel = labelEl ? labelEl.textContent : 'Kirim via Email';
+        if (submitter) submitter.disabled = true;
+        if (labelEl) labelEl.textContent = 'Mengirim...';
+
+        try {
+            const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    _replyto: email,
+                    _subject: subject,
+                    kategori_layanan: type,
+                    pesan: message,
+                    _template: 'table',
+                    _captcha: 'false'
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data.success === 'false' || data.success === false) {
+                throw new Error(data.message || 'Gagal mengirim email.');
+            }
+
+            const host = window.location.hostname;
+            if (host && host !== '127.0.0.1' && host !== 'localhost') {
+                fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, serviceType: type, message })
+                }).catch(() => {});
+            }
+
+            if (form) form.reset();
+            showToast(`Notifikasi pesan terkirim ke Gmail (${targetEmail})!`);
+        } catch (err) {
+            const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const opened = window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }
+            showToast(`Membuka Gmail ke ${targetEmail} untuk mengirim pesan.`);
+        } finally {
+            if (submitter) submitter.disabled = false;
+            if (labelEl) labelEl.textContent = originalLabel;
+        }
         return;
     }
 
@@ -973,17 +1206,17 @@ document.addEventListener('click', (event) => {
         case 'toggle-display-mode':
             toggleDisplayMode();
             break;
-        case 'toggle-color-menu':
-            toggleColorMenu(event);
+        case 'toggle-topbar-menu':
+            toggleTopbarMenu(actionTarget.dataset.menuKey, event);
             break;
         case 'set-laptop-body-theme':
             setLaptopBodyTheme(actionTarget.dataset.bodyMode);
             break;
-        case 'toggle-wallpaper-menu':
-            toggleWallpaperMenu(event);
-            break;
         case 'set-background-theme':
             setBackgroundTheme(actionTarget.dataset.backgroundKey);
+            break;
+        case 'set-bg-animation':
+            setBackgroundAnimation(actionTarget.dataset.bgAnim, true);
             break;
         case 'switch-tab':
             switchTab(actionTarget.dataset.tab);
@@ -1021,132 +1254,6 @@ if (contactForm) {
 }
 
 
-// iPhone-style edge panels: notification/time from top-left, connectivity from top-right.
-(function initMobileEdgePanels() {
-        if (!window.matchMedia('(max-width: 640px)').matches) return;
-const viewport = document.getElementById('macbook-viewport');
-    if (!viewport) return;
-    const panel = document.createElement('section');
-    panel.className = 'ios-control-panel';
-    panel.setAttribute('aria-label', 'Panel cepat');
-    panel.innerHTML = '<div class="ios-panel-handle"></div><button type="button" data-panel-close style="position:absolute;right:18px;top:16px;color:white;background:transparent;border:0;font-size:22px" aria-label="Tutup panel">×</button><div data-panel-content></div>';
-    viewport.appendChild(panel);
-
-    const renderPanel = (kind) => {
-        const content = panel.querySelector('[data-panel-content]');
-        const now = new Date();
-        const day = new Intl.DateTimeFormat('id-ID', { weekday:'long', day:'numeric', month:'long' }).format(now);
-        if (kind === 'time') {
-            panel.classList.remove('is-connectivity');
-            panel.classList.add('is-time');
-            content.innerHTML = `<div class="ios-lock-date">${day}</div><div class="ios-lock-time">${now.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}</div><div class="ios-lock-notice">Tidak ada notifikasi baru</div><div class="ios-lock-shortcuts"><span>◉</span><span>▣</span></div><div class="ios-home-indicator"></div>`;
-        } else {
-            panel.classList.remove('is-time');
-            panel.classList.add('is-connectivity');
-            content.innerHTML = `<div class="ios-control-status"><span>▮ US Cellular · Wi-Fi</span><span>◉ 99% ▰</span></div><div class="ios-control-grid"><div class="ios-control-cluster"><button class="ios-control-tile is-on" data-toggle aria-pressed="true"><b>✈</b><small>Airplane</small></button><button class="ios-control-tile is-on" data-toggle aria-pressed="true"><b>◉</b><small>Wi-Fi</small></button><button class="ios-control-tile is-on" data-toggle aria-pressed="true"><b>◔</b><small>Data</small></button><button class="ios-control-tile" data-toggle aria-pressed="false"><b>ᛒ</b><small>Bluetooth</small></button></div><div class="ios-control-tile ios-media-tile"><b>◉</b><strong>Not Playing</strong><div>◀　▶　▶</div></div><button class="ios-control-tile ios-round" data-toggle aria-pressed="false">▣</button><button class="ios-control-tile ios-round" data-toggle aria-pressed="false">♬</button><div class="ios-control-slider"><span>☼</span></div><div class="ios-control-slider"><span>◖))</span></div></div><div class="ios-battery-card">Battery <strong>99%</strong><div><i></i></div></div>`;
-        }
-        panel.classList.add('is-open');
-    };
-
-    let startX = 0, startY = 0, tracking = false;
-    viewport.addEventListener('touchstart', (event) => {
-        if (event.touches.length !== 1) return;
-        startX = event.touches[0].clientX - viewport.getBoundingClientRect().left;
-        startY = event.touches[0].clientY;
-        tracking = startY - viewport.getBoundingClientRect().top < 90;
-    }, { passive:true });
-    viewport.addEventListener('touchend', (event) => {
-        if (!tracking || event.changedTouches.length !== 1) return;
-        tracking = false;
-        const dx = event.changedTouches[0].clientX - viewport.getBoundingClientRect().left - startX;
-        const dy = event.changedTouches[0].clientY - startY;
-        if (dy < 48 || Math.abs(dx) > Math.abs(dy)) return;
-        const modal = document.getElementById('project-modal');
-        if (modal && !modal.classList.contains('hidden')) return;
-        const midpoint = viewport.getBoundingClientRect().width / 2;
-        renderPanel(startX < midpoint ? 'time' : 'connectivity');
-    }, { passive:true });
-    panel.addEventListener('click', (event) => {
-        if (event.target.closest('[data-panel-close]')) panel.classList.remove('is-open');
-        const toggle = event.target.closest('[data-toggle]');
-        if (toggle) toggle.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true');
-    });
-    panel.addEventListener('touchstart', (event) => { if (event.touches.length === 1) startY = event.touches[0].clientY; }, { passive:true });
-    panel.addEventListener('touchend', (event) => {
-        if (event.changedTouches.length === 1 && startY - event.changedTouches[0].clientY > 55) panel.classList.remove('is-open');
-    }, { passive:true });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') panel.classList.remove('is-open'); });
-})();
-// Mobile lock-screen intro: swipe up (or activate the button) to enter the portfolio.
-(function initPhoneLockScreen() {
-    if (!window.matchMedia('(max-width: 640px)').matches) return;
-    const viewport = document.getElementById('macbook-viewport');
-    if (!viewport) return;
-    const phoneNav = viewport.querySelector(":scope > header nav");
-    if (phoneNav) {
-        phoneNav.classList.add("phone-bottom-nav");
-        viewport.appendChild(phoneNav);
-    }
-    const lock = document.createElement('section');
-    lock.className = 'phone-lock-screen';
-    lock.setAttribute('aria-label', 'Layar kunci');
-    lock.innerHTML = '<div class="phone-lock-status"><span>● ● ●</span><span>Wi-Fi　▰</span></div><div class="phone-lock-mark">▣</div><div class="phone-lock-date"></div><div class="phone-lock-time"></div><div class="phone-lock-bottom"><span class="phone-lock-shortcut" aria-hidden="true">▮</span><span class="phone-lock-shortcut" aria-hidden="true">◉</span></div><div class="phone-lock-hint">Geser ke atas untuk membuka</div><div class="phone-lock-home-indicator"></div>';
-    viewport.appendChild(lock);
-
-    const dateEl = lock.querySelector('.phone-lock-date');
-    const timeEl = lock.querySelector('.phone-lock-time');
-    const updateClock = () => {
-        const now = new Date();
-        dateEl.textContent = new Intl.DateTimeFormat('id-ID', { weekday:'short', day:'numeric', month:'short' }).format(now);
-        timeEl.textContent = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
-    };
-    updateClock();
-    const clockTimer = setInterval(updateClock, 15000);
-
-    const playUnlockChime = () => {
-        try {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return;
-            const audio = new AudioContextClass();
-            const now = audio.currentTime;
-            [659.25, 880, 1174.66].forEach((frequency, index) => {
-                const oscillator = audio.createOscillator();
-                const gain = audio.createGain();
-                oscillator.type = 'sine';
-                oscillator.frequency.value = frequency;
-                gain.gain.setValueAtTime(0.0001, now + index * 0.075);
-                gain.gain.exponentialRampToValueAtTime(0.075, now + index * 0.075 + 0.025);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.075 + 0.22);
-                oscillator.connect(gain);
-                gain.connect(audio.destination);
-                oscillator.start(now + index * 0.075);
-                oscillator.stop(now + index * 0.075 + 0.24);
-            });
-            setTimeout(() => audio.close(), 700);
-        } catch (_) {
-            // Audio is optional; unlocking the site must still work when sound is unavailable.
-        }
-    };
-
-    let unlocked = false;
-    const unlock = () => {
-        if (unlocked) return;
-        unlocked = true;
-        clearInterval(clockTimer);
-        playUnlockChime();
-        lock.classList.add('is-unlocking');
-        viewport.classList.add('phone-is-unlocked');
-        window.dispatchEvent(new Event('portfolio:entered'));
-        setTimeout(() => lock.remove(), 650);
-    };
-    let startY = 0;
-    lock.addEventListener('touchstart', event => {
-        if (event.touches.length === 1) startY = event.touches[0].clientY;
-    }, { passive:true });
-    lock.addEventListener('touchend', event => {
-        if (event.changedTouches.length === 1 && startY - event.changedTouches[0].clientY > 55) unlock();
-    }, { passive:true });
-})();
 // Hide the initial loader when the page is ready; always recover from a stalled remote resource.
 (function initPageLoader() {
     const loader = document.getElementById('page-loader');
@@ -1162,13 +1269,30 @@ const viewport = document.getElementById('macbook-viewport');
         hidden = true;
         if (viewport) viewport.classList.remove('is-loading');
         loader.classList.add('is-hidden');
-        setTimeout(() => loader.remove(), 500);
+        setTimeout(() => loader.remove(), 420);
     };
-    const fallback = setTimeout(hideLoader, 15000);
+    const fallback = setTimeout(hideLoader, 8000);
+    const waitForVisualAssets = async () => {
+        const wallpaperImg = document.getElementById('m4-custom-wallpaper-img');
+        const heroImg = document.getElementById('home-hero-img');
+        const decodeSafe = (img) => {
+            if (!img || typeof img.decode !== 'function') return Promise.resolve();
+            if (img.complete && img.naturalWidth > 0) return img.decode().catch(() => {});
+            return new Promise((resolve) => {
+                const done = () => img.decode().catch(() => {}).finally(resolve);
+                img.addEventListener('load', done, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+            });
+        };
+        const fontWait = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+        await Promise.all([decodeSafe(wallpaperImg), decodeSafe(heroImg), fontWait]);
+    };
     const onReady = () => {
-        clearTimeout(fallback);
-        const remaining = Math.max(0, 3000 - (performance.now() - startedAt));
-        setTimeout(hideLoader, remaining);
+        waitForVisualAssets().finally(() => {
+            clearTimeout(fallback);
+            const remaining = Math.max(0, 2400 - (performance.now() - startedAt));
+            setTimeout(hideLoader, remaining);
+        });
     };
     if (document.readyState === 'complete') onReady();
     else window.addEventListener('load', onReady, { once: true });

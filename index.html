@@ -10,6 +10,8 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +19,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- Custom styles -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <!-- ======================================================================
@@ -144,20 +146,21 @@
                 <!-- Viewport Layar Liquid Retina -->
                 <div class="macbook-viewport is-loading" id="macbook-viewport" data-active-tab="home">
                     <div id="page-loader" class="page-loader" role="status" aria-label="Memuat portofolio">
-                        <img src="asset/loading.png" alt="" class="page-loader-logo">
+                        <img src="asset/loading.png?v=2" alt="" class="page-loader-logo">
                         <span class="page-loader-track" aria-hidden="true"><span></span></span>
                     </div>
                     <!-- Background Kipas Radial, Galeri Gambar Wallpaper & Gelombang Warna Home -->
                     <div class="m4-wallpaper-stage" aria-hidden="true">
-                        <svg id="m4-pleated-fan-svg" class="pleated-fan-svg transition-opacity duration-700" viewBox="0 0 1200 760" preserveAspectRatio="none"></svg>
-                        <img id="m4-custom-wallpaper-img" src="" alt="Wallpaper MacBook" class="custom-wallpaper-motion absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700" />
+                        <svg id="m4-pleated-fan-svg" class="pleated-fan-svg opacity-0 transition-opacity duration-500" viewBox="0 0 1200 760" preserveAspectRatio="none"></svg>
+                        <img id="m4-custom-wallpaper-img" src="asset/wallpaper/m4-skyblue.webp?v=2" alt="Wallpaper MacBook" decoding="async" class="custom-wallpaper-motion absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-500" />
+                        <div class="m4-fan-sheen"></div>
                         <div class="home-color-wave"></div>
                         <div class="home-color-wave-secondary"></div>
                         <div class="wallpaper-readability-scrim"></div>
                     </div>
 <!-- Bilah Menu macOS & Navigasi 6 Tab Layer -->
                     <header class="absolute top-0 inset-x-0 z-40">
-                        <div class="flex items-center justify-between px-4 h-7 text-[11px] font-medium text-white/90 bg-black/30 backdrop-blur-md">
+                        <div class="relative z-[80] flex items-center justify-between px-4 h-7 text-[11px] font-medium text-white/90 bg-black/30 backdrop-blur-md">
                             <div class="flex items-center gap-3">
                                 <div class="flex items-center gap-1.5 mr-1 group" title="Kontrol Jendela macOS">
                                     <button data-action="set-display-mode" data-display-mode="macbook" class="traffic-dot bg-[#ff5f57] border border-black/20" title="Mode Tampilan MacBook"></button>
@@ -168,54 +171,131 @@
                                 </div>
 
                                 <span class="font-bold tracking-tight flex items-center gap-1.5 text-white">
-                                    <i data-lucide="aperture" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
+                                    <i id="header-brand-icon" data-lucide="aperture" class="header-brand-icon w-[18px] h-[18px] shrink-0" style="color: var(--accent-primary);"></i>
                                     <span id="header-brand-name">Jundan Arya P</span>
                                 </span>
-                                <span class="hidden sm:inline text-white/75">File</span>
+                                <!-- Menu MENU dengan Dropdown Navigasi Layer -->
+                                <div class="relative hidden sm:block" id="macos-file-menu-wrapper">
+                                    <button type="button" data-action="toggle-topbar-menu" data-menu-key="file" id="macos-file-menu-btn" class="px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer tracking-wide font-semibold" aria-haspopup="menu" aria-expanded="false">
+                                        <span>MENU</span>
+                                    </button>
+                                    <div id="macos-file-dropdown" class="macos-menu-dropdown hidden absolute left-0 top-full mt-1.5 w-52 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 shadow-2xl p-1.5 z-50 text-xs text-white" role="menu" aria-label="Menu Navigasi">
+                                        <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                            Navigasi Layer
+                                        </div>
+                                        <button type="button" data-action="switch-tab" data-tab="home" data-file-tab-btn="home" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors bg-white/10" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="home" class="w-3.5 h-3.5 text-slate-300"></i>
+                                                <span class="font-medium">Home</span>
+                                            </span>
+                                            <i data-lucide="check" data-file-tab-check="home" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                        <button type="button" data-action="switch-tab" data-tab="about" data-file-tab-btn="about" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="user" class="w-3.5 h-3.5 text-slate-300"></i>
+                                                <span class="font-medium">About Me</span>
+                                            </span>
+                                            <i data-lucide="check" data-file-tab-check="about" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                        <button type="button" data-action="switch-tab" data-tab="skill" data-file-tab-btn="skill" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-300"></i>
+                                                <span class="font-medium">Skill</span>
+                                            </span>
+                                            <i data-lucide="check" data-file-tab-check="skill" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                        <button type="button" data-action="switch-tab" data-tab="project" data-file-tab-btn="project" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="film" class="w-3.5 h-3.5 text-slate-300"></i>
+                                                <span class="font-medium">Project</span>
+                                            </span>
+                                            <i data-lucide="check" data-file-tab-check="project" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                        <button type="button" data-action="switch-tab" data-tab="colorgrade" data-file-tab-btn="colorgrade" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-300"></i>
+                                                <span class="font-medium">Color Grade</span>
+                                            </span>
+                                            <i data-lucide="check" data-file-tab-check="colorgrade" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                        <button type="button" data-action="switch-tab" data-tab="contact" data-file-tab-btn="contact" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <i data-lucide="mail" class="w-3.5 h-3.5 text-slate-300"></i>
+                                                <span class="font-medium">Get In Touch</span>
+                                            </span>
+                                            <i data-lucide="check" data-file-tab-check="contact" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                    </div>
+                                </div>
                                 <button type="button" id="macos-menu-edit-btn" data-action="open-edit-access" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors cursor-pointer" title="Masuk Mode Edit (Perlu PIN)">
                                     <span>Edit</span>
                                 </button>
 
                                 <!-- Menu Color dengan Dropdown Pilihan Warna Laptop (Light / Dark) -->
                                 <div class="relative" id="macos-color-menu-wrapper">
-                                    <button type="button" data-action="toggle-color-menu" id="macos-color-menu-btn" class="px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer">
+                                    <button type="button" data-action="toggle-topbar-menu" data-menu-key="color" id="macos-color-menu-btn" class="px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer" aria-haspopup="menu" aria-expanded="false">
                                         <span>Color</span>
                                     </button>
-                                    <div id="macos-color-dropdown" class="macos-menu-dropdown hidden absolute left-0 top-full mt-1.5 w-48 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 shadow-2xl p-1.5 z-50 text-xs text-white">
+                                    <div id="macos-color-dropdown" class="macos-menu-dropdown hidden absolute left-0 top-full mt-1.5 w-48 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 shadow-2xl p-1.5 z-50 text-xs text-white" role="menu" aria-label="Menu Warna Laptop">
                                         <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                                             Warna Bodi Laptop
                                         </div>
-                                        <button type="button" data-action="set-laptop-body-theme" data-body-mode="light" data-body-btn="light" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-sky-500/80 text-left transition-colors">
+                                        <button type="button" data-action="set-laptop-body-theme" data-body-mode="light" data-body-btn="light" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors">
                                             <span class="flex items-center gap-2">
                                                 <span class="w-3 h-3 rounded-full border border-white/40" style="background: linear-gradient(135deg, #f1f5f9, #94a3b8);"></span>
                                                 <span class="font-medium">Light (Silver)</span>
                                             </span>
-                                            <i data-lucide="check" data-body-check="light" class="w-3.5 h-3.5 text-sky-300"></i>
+                                            <i data-lucide="check" data-body-check="light" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
                                         </button>
-                                        <button type="button" data-action="set-laptop-body-theme" data-body-mode="dark" data-body-btn="dark" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg hover:bg-sky-500/80 text-left transition-colors mt-0.5">
+                                        <button type="button" data-action="set-laptop-body-theme" data-body-mode="dark" data-body-btn="dark" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5">
                                             <span class="flex items-center gap-2">
                                                 <span class="w-3 h-3 rounded-full border border-white/30" style="background: linear-gradient(135deg, #334155, #0f172a);"></span>
                                                 <span class="font-medium">Dark (Midnight)</span>
                                             </span>
-                                            <i data-lucide="check" data-body-check="dark" class="w-3.5 h-3.5 text-sky-300 hidden"></i>
+                                            <i data-lucide="check" data-body-check="dark" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
                                         </button>
                                     </div>
                                 </div>
 
-                                <!-- Menu Wallpaper Model (Pilihan 7 Wallpaper Upload & Default M4) -->
+                                <!-- Menu Wallpaper Model (Pilihan 5 Varian Wallpaper M4) -->
                                 <div class="relative" id="macos-wallpaper-menu-wrapper">
-                                    <button type="button" data-action="toggle-wallpaper-menu" id="macos-wallpaper-menu-btn" class="px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer">
+                                    <button type="button" data-action="toggle-topbar-menu" data-menu-key="wallpaper" id="macos-wallpaper-menu-btn" class="px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer" aria-haspopup="menu" aria-expanded="false">
                                         <span>Wallpaper</span>
                                     </button>
-                                    <div id="macos-wallpaper-dropdown" class="macos-menu-dropdown hidden absolute left-0 top-full mt-1.5 w-64 rounded-2xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 shadow-2xl p-2 z-50 text-xs text-white">
+                                    <div id="macos-wallpaper-dropdown" class="macos-menu-dropdown hidden absolute left-0 top-full mt-1.5 w-64 rounded-2xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 shadow-2xl p-2 z-50 text-xs text-white" role="menu" aria-label="Menu Wallpaper">
                                         <div class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                                            Pilih Model Wallpaper
+                                            Pilih Varian Wallpaper (5)
                                         </div>
-                                        <div id="wallpaper-model-list" class="grid grid-cols-2 gap-1.5 mt-1 max-h-60 overflow-y-auto pr-0.5"></div>
+                                        <div id="wallpaper-model-list" class="grid grid-cols-2 gap-1.5 mt-1"></div>
                                     </div>
                                 </div>
 
-                                <span class="hidden md:inline text-white/75">Render</span>
+                                <!-- Menu Motion dengan Pengaturan Animasi Background ON / OFF -->
+                                <div class="relative hidden sm:block" id="macos-render-menu-wrapper">
+                                    <button type="button" data-action="toggle-topbar-menu" data-menu-key="render" id="macos-render-menu-btn" class="px-2 py-0.5 rounded hover:bg-white/15 text-white/90 hover:text-white transition-colors inline-flex items-center gap-1.5 cursor-pointer" aria-haspopup="menu" aria-expanded="false">
+                                        <span>Motion</span>
+                                        <span id="render-status-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400" title="Background Motion: ON"></span>
+                                    </button>
+                                    <div id="macos-render-dropdown" class="macos-menu-dropdown hidden absolute left-0 top-full mt-1.5 w-52 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-white/20 shadow-2xl p-1.5 z-50 text-xs text-white" role="menu" aria-label="Menu Motion Background">
+                                        <div class="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                            Background Motion
+                                        </div>
+                                        <button type="button" data-action="set-bg-animation" data-bg-anim="on" data-bg-anim-btn="on" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors bg-white/10" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]"></span>
+                                                <span class="font-medium">Animasi ON</span>
+                                            </span>
+                                            <i data-lucide="check" data-bg-anim-check="on" class="w-3.5 h-3.5" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                        <button type="button" data-action="set-bg-animation" data-bg-anim="off" data-bg-anim-btn="off" class="theme-menu-item w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors mt-0.5" role="menuitem">
+                                            <span class="flex items-center gap-2">
+                                                <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                                                <span class="font-medium">Animasi OFF</span>
+                                            </span>
+                                            <i data-lucide="check" data-bg-anim-check="off" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);"></i>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="flex items-center gap-2.5 sm:gap-3 text-[11px] text-white/90">
@@ -233,29 +313,29 @@
                         </div>
 
                         <!-- Navigasi 6 Tab -->
-                        <nav class="flex items-center justify-center px-3 pt-2.5 pb-1">
+                        <nav class="relative z-20 flex items-center justify-center px-3 pt-2.5 pb-1">
                             <div class="inline-flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-slate-950/55 backdrop-blur-2xl border border-white/20 shadow-xl max-w-full overflow-x-auto" role="tablist" aria-label="Navigasi Portofolio">
-                                <button data-action="switch-tab" data-tab="home" data-tab-btn="home" class="nav-pill theme-pill-active flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold transition-all duration-300 whitespace-nowrap">
+                                <button data-action="switch-tab" data-tab="home" data-tab-btn="home" class="nav-pill theme-pill-active flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 whitespace-nowrap">
                                     <i data-lucide="home" class="w-3.5 h-3.5"></i>
                                     <span>Home</span>
                                 </button>
-                                <button data-action="switch-tab" data-tab="about" data-tab-btn="about" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
+                                <button data-action="switch-tab" data-tab="about" data-tab-btn="about" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-150 whitespace-nowrap">
                                     <i data-lucide="user" class="w-3.5 h-3.5"></i>
                                     <span>About Me</span>
                                 </button>
-                                <button data-action="switch-tab" data-tab="skill" data-tab-btn="skill" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
+                                <button data-action="switch-tab" data-tab="skill" data-tab-btn="skill" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-150 whitespace-nowrap">
                                     <i data-lucide="layers" class="w-3.5 h-3.5"></i>
                                     <span>Skill</span>
                                 </button>
-                                <button data-action="switch-tab" data-tab="project" data-tab-btn="project" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
+                                <button data-action="switch-tab" data-tab="project" data-tab-btn="project" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-150 whitespace-nowrap">
                                     <i data-lucide="film" class="w-3.5 h-3.5"></i>
                                     <span>Project</span>
                                 </button>
-                                <button data-action="switch-tab" data-tab="colorgrade" data-tab-btn="colorgrade" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
+                                <button data-action="switch-tab" data-tab="colorgrade" data-tab-btn="colorgrade" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-150 whitespace-nowrap">
                                     <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
                                     <span>Color Grade</span>
                                 </button>
-                                <button data-action="switch-tab" data-tab="contact" data-tab-btn="contact" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 whitespace-nowrap">
+                                <button data-action="switch-tab" data-tab="contact" data-tab-btn="contact" class="nav-pill flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-xl text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all duration-150 whitespace-nowrap">
                                     <i data-lucide="mail" class="w-3.5 h-3.5"></i>
                                     <span>Get In Touch</span>
                                 </button>
@@ -306,7 +386,7 @@
                             </div>
 
                             <div class="home-text-reveal home-hero-visual" style="--home-delay: 3;">
-                                <img id="home-hero-img" src="asset/logo.png" alt="Logo Jundan Arya P" class="home-hero-image">
+                                <img id="home-hero-img" src="asset/logo.png" alt="Logo Jundan Arya P" decoding="async" class="home-hero-image">
                             </div>
                         </div>
 
@@ -316,10 +396,6 @@
                                 <span>• Desain visual berkarakter</span>
                                 <span>• Motion yang dinamis</span>
                             </div>
-                            <span class="home-scroll-hint">
-                                <i data-lucide="mouse" class="w-3.5 h-3.5"></i>
-                                <span id="home-scroll-hint-text">geser untuk melihat lebih banyak</span>
-                            </span>
                         </div>
                     </section>
 
@@ -346,12 +422,12 @@
 
                             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                                 <!-- Kartu Profil Kreator -->
-                                <div class="lg:col-span-5 smooth-reveal-left rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-5 space-y-5 shadow-xl" style="--stagger: 2;">
+                                <div class="lg:col-span-5 smooth-reveal-left rounded-2xl bg-slate-950/50 border border-white/15 p-5 space-y-5 shadow-xl" style="--stagger: 2;">
                                     <div class="flex flex-col items-center text-center pt-2">
                                         <div class="relative mb-3.5">
                                             <div id="about-profile-frame" class="w-48 h-48 rounded-full p-1 shadow-xl transition-all duration-500" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); box-shadow: 0 0 28px var(--accent-glow);">
                                                 <div class="w-full h-full rounded-full overflow-hidden bg-slate-900 relative">
-                                                    <img id="about-profile-img" src="asset/about/profile.JPG" alt="Foto profil Jundan Arya P" class="profile-photo">
+                                                    <img id="about-profile-img" src="asset/about/profile.JPG?v=2" alt="Foto profil Jundan Arya P" decoding="async" class="profile-photo">
                                                 </div>
                                             </div>
                                             <span class="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-slate-950 flex items-center justify-center" title="Tersedia untuk Proyek">
@@ -386,16 +462,16 @@
                                         <button data-action="switch-tab" data-tab="contact" class="theme-accent-btn flex-1 py-2.5 rounded-xl text-xs font-semibold text-white text-center">
                                             <span id="about-cta-label">Hubungi Saya</span>
                                         </button>
-                                        <button id="about-cv-btn" data-action="show-toast" data-toast-message="CV &amp; Portofolio PDF Jundan Arya P sedang diunduh..." class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
+                                        <a id="about-cv-btn" href="asset/about/CV_Jundan_Arya_Pratama.pdf" download="CV_Jundan_Arya_Pratama.pdf" target="_blank" rel="noopener noreferrer" data-action="show-toast" data-toast-message="Mengunduh CV Jundan Arya Pratama (PDF)..." class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
                                             <i data-lucide="download" class="w-3.5 h-3.5"></i>
                                             <span id="about-cv-label">CV</span>
-                                        </button>
+                                        </a>
                                     </div>
                                 </div>
 
                                 <!-- Cerita & Pengalaman -->
                                 <div class="lg:col-span-7 space-y-5">
-                                    <div class="smooth-reveal-right rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-3.5" style="--stagger: 3;">
+                                    <div class="smooth-reveal-right rounded-2xl bg-slate-950/50 border border-white/15 p-6 space-y-3.5" style="--stagger: 3;">
                                         <h3 id="about-story-title" class="text-lg font-bold text-white">Menghidupkan Identitas Visual Lewat Desain &amp; Gerak</h3>
                                         <div id="about-story-paragraphs" class="space-y-3.5">
                                             <p class="text-sm text-slate-200/90 leading-relaxed">
@@ -473,7 +549,7 @@ Graphic Design &amp; Visual Communication
 
                             <div id="skill-groups-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Video Editing & Motion -->
-                                <div class="smooth-reveal-left rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-5" style="--stagger: 2;">
+                                <div class="smooth-reveal-left rounded-2xl bg-slate-950/50 border border-white/15 p-6 space-y-5" style="--stagger: 2;">
                                     <div class="flex items-center gap-3 pb-3 border-b border-white/10">
                                         <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/20" style="background-color: var(--accent-soft-bg); color: var(--accent-primary);">
                                             <i data-lucide="film" class="w-5 h-5"></i>
@@ -525,7 +601,7 @@ Graphic Design &amp; Visual Communication
                                 </div>
 
                                 <!-- Graphic Design & Branding -->
-                                <div class="smooth-reveal-right rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-5" style="--stagger: 3;">
+                                <div class="smooth-reveal-right rounded-2xl bg-slate-950/50 border border-white/15 p-6 space-y-5" style="--stagger: 3;">
                                     <div class="flex items-center gap-3 pb-3 border-b border-white/10">
                                         <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/20" style="background-color: var(--accent-soft-bg); color: var(--accent-primary);">
                                             <i data-lucide="palette" class="w-5 h-5"></i>
@@ -660,7 +736,7 @@ Graphic Design &amp; Visual Communication
 
                             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                                 <div class="lg:col-span-5 smooth-reveal-left space-y-4" style="--stagger: 2;">
-                                    <div class="rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-4">
+                                    <div class="rounded-2xl bg-slate-950/50 border border-white/15 p-6 space-y-4">
                                         <h3 id="contact-intro-title" class="text-lg font-bold text-white">Mari Diskusikan Ide Visual Anda</h3>
                                         <p id="contact-intro-desc" class="text-sm text-slate-300 leading-relaxed">
                                             Butuh editor video komersial, animasi logo, atau perancangan ulang identitas visual brand Anda? Kirimkan pesan singkat dan saya akan segera merespons.
@@ -704,7 +780,7 @@ Graphic Design &amp; Visual Communication
                                     </div>
                                 </div>
 
-                                <div class="lg:col-span-7 smooth-reveal-right rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6" style="--stagger: 3;">
+                                <div class="lg:col-span-7 smooth-reveal-right rounded-2xl bg-slate-950/50 border border-white/15 p-6" style="--stagger: 3;">
                                     <form id="contact-form" class="space-y-4">
                                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             <div>
@@ -856,7 +932,7 @@ Graphic Design &amp; Visual Communication
             <form id="pin-form" class="space-y-3">
                 <div>
                     <label for="edit-pin-input" class="block text-xs font-medium text-slate-300 mb-1.5">PIN Akses</label>
-                    <input id="edit-pin-input" type="password" inputmode="numeric" autocomplete="current-password" maxlength="24" required placeholder="Masukkan PIN..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/20 text-sm tracking-[0.25em] text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                    <input id="edit-pin-input" type="password" inputmode="numeric" autocomplete="current-password" maxlength="24" required placeholder="Masukkan PIN..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/20 text-sm tracking-[0.25em] text-white placeholder-slate-500 focus:outline-none">
                 </div>
                 <p id="pin-error-msg" class="hidden text-xs text-rose-400 font-medium"></p>
                 <div class="flex justify-end gap-2 pt-1">
@@ -911,7 +987,7 @@ Graphic Design &amp; Visual Communication
     </div>
 
     <!-- Application logic -->
-    <script src="script.js"></script>
-    <script src="editor.js"></script>
+    <script src="script.js?v=17"></script>
+    <script src="editor.js?v=14"></script>
 </body>
 </html>

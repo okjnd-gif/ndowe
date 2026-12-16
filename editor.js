@@ -30,14 +30,13 @@
                 'Editing video yang bercerita',
                 'Desain visual berkarakter',
                 'Motion yang dinamis'
-            ],
-            scrollHint: 'geser untuk melihat lebih banyak'
+            ]
         },
         about: {
             kicker: 'TENTANG SAYA',
             title: 'Profil Kreator',
             location: 'Jakarta & Bandung, Indonesia',
-            profileImage: 'asset/about/profile.JPG',
+            profileImage: 'asset/about/profile.JPG?v=2',
             name: 'Jundan Arya P',
             role: 'Senior Graphic Designer & Video Editor',
             availability: 'Available for Freelance & Studio',
@@ -48,8 +47,8 @@
             ],
             ctaLabel: 'Hubungi Saya',
             cvLabel: 'CV',
-            cvToastMessage: 'CV & Portofolio PDF Jundan Arya P sedang diunduh...',
-            cvUrl: '',
+            cvToastMessage: 'Mengunduh CV Jundan Arya Pratama (PDF)...',
+            cvUrl: 'asset/about/CV_Jundan_Arya_Pratama.pdf',
             storyTitle: 'Menghidupkan Identitas Visual Lewat Desain & Gerak',
             storyParagraphs: [
                 'Saya adalah seorang praktisi kreatif multidisiplin yang berfokus pada Desain Grafis dan Editing Video. Saya percaya bahwa desain yang kuat bukan sekadar estetika visual, melainkan bagaimana setiap warna, tipografi, dan potongan adegan mampu menyampaikan pesan secara emosional dan tepat sasaran.',
@@ -482,6 +481,9 @@
     }
 
     function applyPortfolioState() {
+        if (typeof window.cancelAllTabTypewriters === 'function') {
+            window.cancelAllTabTypewriters();
+        }
         const s = portfolioState;
 
         setText('header-brand-name', s.headerBrandName);
@@ -497,7 +499,6 @@
         setText('home-desc-suffix', s.home.descSuffix);
         setText('home-primary-btn-label', s.home.primaryBtnLabel);
         setText('home-secondary-btn-label', s.home.secondaryBtnLabel);
-        setText('home-scroll-hint-text', s.home.scrollHint);
 
         if (Array.isArray(s.home.phrases) && s.home.phrases.length) {
             window.homeDynamicPhrases = s.home.phrases.filter(Boolean);
@@ -537,15 +538,23 @@
 
         const profileImg = document.getElementById('about-profile-img');
         if (profileImg) {
-            profileImg.setAttribute('data-media-src', s.about.profileImage || 'asset/about/profile.JPG');
+            profileImg.setAttribute('data-media-src', s.about.profileImage || 'asset/about/profile.JPG?v=2');
             if (!(s.about.profileImage || '').startsWith('idb://')) {
-                profileImg.src = s.about.profileImage || 'asset/about/profile.JPG';
+                const resolvedProfile = (!s.about.profileImage || s.about.profileImage === 'asset/about/profile.JPG')
+                    ? 'asset/about/profile.JPG?v=2'
+                    : s.about.profileImage;
+                profileImg.src = resolvedProfile;
             }
         }
 
         const cvBtn = document.getElementById('about-cv-btn');
         if (cvBtn) {
-            cvBtn.dataset.toastMessage = s.about.cvToastMessage || 'CV sedang disiapkan...';
+            const cvTarget = s.about.cvUrl || 'asset/about/CV_Jundan_Arya_Pratama.pdf';
+            cvBtn.dataset.toastMessage = s.about.cvToastMessage || 'Mengunduh CV Jundan Arya Pratama (PDF)...';
+            if (cvBtn.tagName === 'A') {
+                cvBtn.setAttribute('href', cvTarget);
+                cvBtn.setAttribute('download', 'CV_Jundan_Arya_Pratama.pdf');
+            }
         }
 
         const infoList = document.getElementById('about-info-list');
@@ -598,7 +607,7 @@
         const skillGroupsGrid = document.getElementById('skill-groups-grid');
         if (skillGroupsGrid) {
             skillGroupsGrid.innerHTML = (s.skill.groups || []).map((group, idx) => `
-                <div class="${idx % 2 === 0 ? 'smooth-reveal-left' : 'smooth-reveal-right'} rounded-2xl bg-white/[0.06] backdrop-blur-xl border border-white/15 p-6 space-y-5" style="--stagger: ${idx + 2};">
+                <div class="${idx % 2 === 0 ? 'smooth-reveal-left' : 'smooth-reveal-right'} rounded-2xl bg-slate-950/50 border border-white/15 p-6 space-y-5" style="--stagger: ${idx + 2};">
                     <div class="flex items-center gap-3 pb-3 border-b border-white/10">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-white/20" style="background-color: var(--accent-soft-bg); color: var(--accent-primary);">
                             <i data-lucide="${escapeHtml(group.icon || 'layers')}" class="w-5 h-5"></i>
@@ -882,7 +891,6 @@
                         ${fieldInput('Judul Sorotan Gradasi', 'home.titleHighlight', h.titleHighlight)}
                         ${fieldInput('Teks Tombol Utama', 'home.primaryBtnLabel', h.primaryBtnLabel)}
                         ${fieldInput('Teks Tombol Kedua', 'home.secondaryBtnLabel', h.secondaryBtnLabel)}
-                        ${fieldInput('Teks Scroll Hint', 'home.scrollHint', h.scrollHint)}
                     </div>
                 </div>
                 <div class="editor-section">
