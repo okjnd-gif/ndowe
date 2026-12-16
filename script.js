@@ -451,16 +451,6 @@ let isFullscreen = false;
 function setDisplayMode(mode) {
     isFullscreen = (mode === 'fullscreen');
     document.body.classList.toggle('is-fullscreen-mode', isFullscreen);
-
-    const barText = document.getElementById('macos-bar-mode-text');
-    const barIcon = document.getElementById('macos-bar-mode-icon');
-    if (barText) {
-        barText.textContent = isFullscreen ? (window.matchMedia('(max-width: 640px)').matches ? 'Layar iPhone' : 'Tampilan MacBook') : 'Layar Penuh';
-    }
-    if (barIcon) {
-        barIcon.setAttribute('data-lucide', isFullscreen ? 'minimize-2' : 'maximize-2');
-        if (window.lucide) lucide.createIcons();
-    }
 }
 
 function toggleDisplayMode() {

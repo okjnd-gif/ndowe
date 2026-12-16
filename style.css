@@ -1935,7 +1935,6 @@ body.is-fullscreen-mode .macbook-feet {
         width: 100%;
         height: 100%;
     }
-    #macos-bar-mode-btn,
     #active-finish-label,
     #macos-viewport > header .lucide-wifi,
     .macbook-viewport > header > div:first-child > div:last-child > div { display:none !important; }
@@ -2146,21 +2145,6 @@ body.is-fullscreen-mode .macbook-feet {
 }
 
 @media (max-width: 640px) {
-    #macos-bar-mode-btn {
-        display:inline-flex !important;
-        position:absolute;
-        z-index:96;
-        top:47px;
-        right:12px;
-        min-height:27px;
-        padding:4px 9px;
-        border-radius:14px;
-        background:rgba(255,255,255,.16);
-        border:1px solid rgba(255,255,255,.26);
-        backdrop-filter:blur(18px);
-        -webkit-backdrop-filter:blur(18px);
-        font-size:9px;
-    }
     body.is-fullscreen-mode .studio-environment { padding:0; }
     body.is-fullscreen-mode .macbook-air-lid {
         width:100vw;
@@ -2852,12 +2836,6 @@ body.is-edit-mode .card-edit-actions {
     border-color: rgba(244, 63, 94, 0.35);
     background: rgba(244, 63, 94, 0.15);
     color: #fecdd3;
-}
-
-/* Hide the display-mode pill while keeping its action handler intact. */
-#macos-bar-edit-btn,
-#macos-bar-mode-btn {
-    display: none !important;
 }
 
 #header-brand-icon {
